@@ -1,0 +1,77 @@
+{
+  "lesson": "06-data-lake-and-medallion-architecture/01-bronze-silver-gold-local-lake",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does bronze land even the record with a null temperature?",
+      "options": [
+        "Bronze wraps and preserves everything; judgment (drop/fix) lives in silver so it can be re-run when the rules improve",
+        "Nulls compress to zero bytes so they are free",
+        "The NDJSON format cannot represent missing records",
+        "Silver needs nulls to compute averages correctly"
+      ],
+      "answer_index": 0,
+      "explanation": "If bronze filtered, a bug in the filter would destroy data forever. Keeping raw truth immutable is what makes every downstream mistake recoverable."
+    },
+    {
+      "id": "q2",
+      "question": "Bronze partitions by ingest date but silver by event date. Why the switch?",
+      "options": [
+        "Consumers filter on when things happened; partitioning silver by event date lets engines prune to matching directories",
+        "Ingest dates are illegal in Parquet paths",
+        "Event dates compress better than ingest dates",
+        "It prevents duplicate directory names"
+      ],
+      "answer_index": 0,
+      "explanation": "Bronze answers 'what did we receive on day X' (operational). Silver answers 'what happened on day X' (analytical). Partition keys must match the questions."
+    },
+    {
+      "id": "q3",
+      "question": "How does the latest-fetch-wins dedup pick which duplicate survives?",
+      "options": [
+        "ROW_NUMBER() partitioned by the business key, ordered by fetched_at DESC, keeping rn = 1",
+        "GROUP BY with MAX() over every column",
+        "DISTINCT, which keeps an arbitrary row",
+        "Deleting bronze records that were superseded"
+      ],
+      "answer_index": 0,
+      "explanation": "The window function ranks each key's versions by fetch time; rn=1 is the newest. DISTINCT can't express 'newest', and touching bronze is forbidden."
+    },
+    {
+      "id": "q4",
+      "question": "A dedup bug shipped three weeks ago. What does the medallion design let you do?",
+      "options": [
+        "Fix the silver SQL and rebuild silver + gold entirely from immutable bronze",
+        "Restore last night's database backup and lose three weeks",
+        "Manually patch the gold CSVs",
+        "Nothing — the corrupted data is final"
+      ],
+      "answer_index": 0,
+      "explanation": "Silver is a deterministic function of bronze. Because bronze is intact and append-only, reprocessing is a rerun, not an archaeology project."
+    },
+    {
+      "id": "q5",
+      "question": "Why do dashboards read gold instead of querying silver directly?",
+      "options": [
+        "Gold encodes the business definitions once, so every consumer gets identical numbers instead of re-implementing logic in notebooks",
+        "Silver files are encrypted",
+        "Gold is the only layer DuckDB can read",
+        "Dashboards cannot execute GROUP BY"
+      ],
+      "answer_index": 0,
+      "explanation": "The moment two dashboards aggregate silver differently, the company has two revenues. Gold is where definitions are agreed, owned, and quality-checked."
+    },
+    {
+      "id": "q6",
+      "question": "What does test_rebuilding_silver_never_touches_bronze actually verify, and why bother?",
+      "options": [
+        "It hashes every bronze byte before and after downstream rebuilds — enforcing the append-only contract that all recovery depends on",
+        "That silver runs faster than bronze",
+        "That bronze files are valid JSON",
+        "That the test suite can read the filesystem"
+      ],
+      "answer_index": 0,
+      "explanation": "Immutability is a contract, and untested contracts decay. A fingerprint comparison turns 'we never modify bronze' from a slogan into a regression test."
+    }
+  ]
+}

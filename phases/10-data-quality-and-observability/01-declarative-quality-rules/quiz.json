@@ -1,0 +1,77 @@
+{
+  "lesson": "10-data-quality-and-observability/01-declarative-quality-rules",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why do quality rules live in YAML instead of Python code?",
+      "options": [
+        "Rules become reviewable one-line diffs that analysts can own, while the engine stays stable and tested",
+        "YAML executes faster than Python",
+        "Python cannot express thresholds",
+        "YAML files are encrypted at rest"
+      ],
+      "answer_index": 0,
+      "explanation": "Separating policy (rules) from mechanism (engine) is the whole design. The people who know what 'valid' means are rarely the people who maintain the engine."
+    },
+    {
+      "id": "q2",
+      "question": "The new 'express' status fired a WARN rather than a CRITICAL. What is the reasoning?",
+      "options": [
+        "A new enum value is suspicious but not provably wrong — report it for triage without blocking the business's data",
+        "Warn rules run faster than critical rules",
+        "Statuses can never be critical",
+        "The engine cannot block pipelines"
+      ],
+      "answer_index": 0,
+      "explanation": "Severity encodes consequence policy. New categorical values are often legitimate product changes; blocking on them creates alarm fatigue. Recurring warns get promoted."
+    },
+    {
+      "id": "q3",
+      "question": "A schema drift removed the freshness check's column, making that check raise an exception. What must the engine do?",
+      "options": [
+        "Convert the error into a failed CheckResult and keep running — the report matters most when data is most broken",
+        "Crash immediately so the operator notices",
+        "Silently skip the check",
+        "Retry the check until the column returns"
+      ],
+      "answer_index": 0,
+      "explanation": "An engine that dies on the first anomaly produces no report during real incidents. Errors are findings; the try/except around dispatch is load-bearing."
+    },
+    {
+      "id": "q4",
+      "question": "Why does freshness take an as_of parameter instead of calling date.today() internally?",
+      "options": [
+        "Injected time makes checks deterministic and testable; wall-clock reads buried in logic make results irreproducible",
+        "date.today() is deprecated",
+        "as_of makes the SQL query shorter",
+        "Timezones do not exist in DuckDB"
+      ],
+      "answer_index": 0,
+      "explanation": "Same principle as the injectable sleep in phase 04: time is an input. Tests pin it; reruns of old reports reproduce exactly."
+    },
+    {
+      "id": "q5",
+      "question": "Which pair of checks catches an orders row pointing at a customer that does not exist?",
+      "options": [
+        "referential_integrity on orders.customer_id against customers.customer_id",
+        "not_null plus freshness",
+        "row_count_between plus schema",
+        "unique on customers.customer_id alone"
+      ],
+      "answer_index": 0,
+      "explanation": "Orphan detection is a LEFT JOIN where the parent side is NULL — the same zero-orphans assertion from the star-schema lesson, now declarative."
+    },
+    {
+      "id": "q6",
+      "question": "Why is 'start with 8 rules on keys and money, not 100 rules on everything' good advice?",
+      "options": [
+        "A flood of noisy warnings trains people to ignore alerts; a few high-signal rules build the trust that makes the system useful",
+        "Engines cannot execute more than 20 rules",
+        "More rules increase storage costs prohibitively",
+        "Analysts are not allowed to see many rules"
+      ],
+      "answer_index": 0,
+      "explanation": "Quality systems fail socially before technically. Signal-to-noise is the metric: every alert should be actionable, or the channel gets muted."
+    }
+  ]
+}

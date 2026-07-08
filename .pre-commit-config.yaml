@@ -1,0 +1,31 @@
+# Run `pre-commit install` once; every commit is then linted automatically.
+# Versions are pinned so contributors get reproducible hooks.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=600]
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.10
+    hooks:
+      - id: ruff            # lint (with autofix)
+        args: [--fix]
+      - id: ruff-format     # format
+
+  - repo: local
+    hooks:
+      - id: lesson-audit
+        name: lesson contract audit
+        entry: python scripts/audit_lessons.py --quiet
+        language: system
+        pass_filenames: false
+        files: ^phases/

@@ -1,0 +1,4 @@
+line_no,reason,raw
+4,"expected 5 fields, got 4","3,Linus,3,9.5"
+6,"field 'unit_price': could not parse 'N/A' as float","5,Katherine J,1,N/A,2026-01-16"
+9,"field 'order_date': could not parse '2026-13-01' as date","8,Annie Easley,1,99.99,2026-13-01"

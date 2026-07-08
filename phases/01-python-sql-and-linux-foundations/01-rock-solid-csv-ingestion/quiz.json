@@ -1,0 +1,77 @@
+{
+  "lesson": "01-python-sql-and-linux-foundations/01-rock-solid-csv-ingestion",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does Latin-1 decoding never raise an error, and why is that dangerous?",
+      "options": [
+        "Every byte value maps to a Latin-1 character, so wrong-encoding files decode silently into mojibake",
+        "Latin-1 files are always valid UTF-8 as well",
+        "Python special-cases Latin-1 to suppress exceptions",
+        "Latin-1 only allows ASCII characters"
+      ],
+      "answer_index": 0,
+      "explanation": "All 256 byte values are defined in Latin-1, so decoding always succeeds — even when the bytes were really UTF-8 or Windows-1252. Logging the codec used is the antidote."
+    },
+    {
+      "id": "q2",
+      "question": "A row has a price of 'N/A'. What does this lesson's ingester do?",
+      "options": [
+        "Quarantines the row as a reject with line number and reason, and keeps processing",
+        "Crashes with ValueError so the on-call engineer notices",
+        "Replaces it with 0.0 and continues silently",
+        "Drops the row without recording anything"
+      ],
+      "answer_index": 0,
+      "explanation": "Parse what you can, quarantine what you can't. The reject preserves evidence for debugging and producer feedback; silent zeroes and silent drops both corrupt analytics."
+    },
+    {
+      "id": "q3",
+      "question": "Why does a header mismatch raise an exception while a bad data row does not?",
+      "options": [
+        "A wrong header means the producer broke the structural contract — every row would be suspect",
+        "Headers are parsed by a stricter library",
+        "Exceptions are cheaper than reject records",
+        "Data rows never contain structural errors"
+      ],
+      "answer_index": 0,
+      "explanation": "Row-level errors are data problems (quarantine). A changed header is a contract problem: continuing would type wrong columns into wrong fields for the whole file."
+    },
+    {
+      "id": "q4",
+      "question": "What is the purpose of the reject-ratio circuit breaker?",
+      "options": [
+        "To fail the whole batch when so many rows reject that the format itself probably changed",
+        "To limit memory used by the rejects list",
+        "To retry rejected rows automatically",
+        "To keep the reject file under a size limit"
+      ],
+      "answer_index": 0,
+      "explanation": "A handful of rejects is normal dirt; 30%+ rejects means systemic change (new delimiter, new column). Accepting such a batch would publish mostly-empty data downstream."
+    },
+    {
+      "id": "q5",
+      "question": "csv.Sniffer raises on an ambiguous sample. What fallback does the lesson implement?",
+      "options": [
+        "Count candidate delimiters in the header line and pick the most frequent, defaulting to comma",
+        "Ask the user interactively",
+        "Always assume semicolon",
+        "Retry the Sniffer with a larger sample forever"
+      ],
+      "answer_index": 0,
+      "explanation": "Production code needs a deterministic answer. Counting delimiter occurrences in the header is a simple, explainable heuristic with a safe default."
+    },
+    {
+      "id": "q6",
+      "question": "Why should typed data leave CSV for Parquet or a database as early as possible?",
+      "options": [
+        "CSV has no schema, so every later reader must re-solve typing — formats with schemas make types travel with the data",
+        "CSV files cannot store more than 65,536 rows",
+        "Parquet files are always smaller than any CSV",
+        "Databases refuse to read CSV files"
+      ],
+      "answer_index": 0,
+      "explanation": "The expensive part of CSV is re-deriving types on every read. Do the coercion once at the edge, then persist to a format that carries the schema (phase 03 covers this)."
+    }
+  ]
+}

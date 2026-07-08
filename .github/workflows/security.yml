@@ -1,0 +1,80 @@
+# ============================================================================
+# security — dependency audit + secret scan
+# No third-party marketplace actions with broad permissions; everything here
+# is GitHub-official actions plus plain pip tooling.
+# ============================================================================
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly sweep — new CVEs appear without any code change.
+    - cron: "41 4 * * 3"
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    name: pip-audit (known CVEs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      # Audits requirement floors against the PyPI advisory DB.
+      # `continue-on-error` keeps this informational on PRs; tighten to a hard
+      # gate by deleting that line once the dependency set stabilises.
+      - name: Audit dependencies
+        continue-on-error: true
+        run: pip-audit -r requirements.txt
+
+  secret-scan:
+    name: scan for committed secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # Lightweight built-in scanner: private keys + common token shapes.
+      # Deliberately dependency-free so it can never be supply-chained.
+      - name: Grep for secret fingerprints
+        run: |
+          set -e
+          PATTERNS=(
+            "-----BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY-----"
+            "AKIA[0-9A-Z]{16}"                # AWS access key id
+            "ghp_[A-Za-z0-9]{36}"             # GitHub PAT (classic)
+            "github_pat_[A-Za-z0-9_]{22,}"    # GitHub fine-grained PAT
+            "xox[baprs]-[A-Za-z0-9-]{10,}"    # Slack tokens
+            "sk-[A-Za-z0-9]{20,}"             # generic sk- API keys
+          )
+          FAIL=0
+          for p in "${PATTERNS[@]}"; do
+            if git grep -I -nE "$p" -- ':!*.md' ':!.github/workflows/security.yml'; then
+              echo "::error::Potential secret matching pattern: $p"
+              FAIL=1
+            fi
+          done
+          exit $FAIL
+
+  dependency-review:
+    # GitHub-official action: flags vulnerable/malicious deps added in a PR.
+    name: dependency review (PRs)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4

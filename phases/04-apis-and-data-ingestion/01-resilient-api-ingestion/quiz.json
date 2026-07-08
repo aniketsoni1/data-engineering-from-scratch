@@ -1,0 +1,77 @@
+{
+  "lesson": "04-apis-and-data-ingestion/01-resilient-api-ingestion",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the client fail fast on 404 instead of retrying it like a 503?",
+      "options": [
+        "A 404 is a contract error that retries cannot fix — retrying only burns budget and delays the alert",
+        "404 responses are larger and waste bandwidth",
+        "HTTP forbids retrying 4xx statuses",
+        "404s automatically become 200s after an hour"
+      ],
+      "answer_index": 0,
+      "explanation": "Retryable failures are transient (server overload, hiccups). 4xx means the request itself is wrong; the fix is human, not temporal."
+    },
+    {
+      "id": "q2",
+      "question": "What problem does jitter solve?",
+      "options": [
+        "Synchronized retries from many clients (thundering herd) hammering a recovering server in lockstep waves",
+        "Clock drift between client and server",
+        "Backoff delays growing too slowly",
+        "Duplicate records in the output"
+      ],
+      "answer_index": 0,
+      "explanation": "Without jitter, every client that failed at T retries at exactly T+1s, T+3s, T+7s — recreating the overload. Randomizing waits spreads the load."
+    },
+    {
+      "id": "q3",
+      "question": "How do the tests assert on backoff behaviour without actually waiting?",
+      "options": [
+        "sleep is an injected dependency, so tests pass a no-op and inspect the recorded sequence of waits",
+        "pytest fast-forwards the system clock",
+        "The tests run in a separate thread",
+        "Backoff is disabled when pytest is imported"
+      ],
+      "answer_index": 0,
+      "explanation": "Injecting sleep turns time into data: client.waits == [0.5] is a crisp, instant assertion. This is the general trick for testing anything temporal."
+    },
+    {
+      "id": "q4",
+      "question": "The job crashes on page 17 of 40. With checkpointing, what does the rerun do?",
+      "options": [
+        "Loads the checkpoint and resumes at page 17 — pages 1-16 are never refetched",
+        "Starts from page 1 but skips writing duplicates",
+        "Fetches all 40 pages in parallel to catch up",
+        "Waits for the API to push the missing pages"
+      ],
+      "answer_index": 0,
+      "explanation": "The checkpoint persists next_page after every successful page. Resume-not-restart halves the failure cost and stops retry storms against the source."
+    },
+    {
+      "id": "q5",
+      "question": "Why wrap each raw record in an envelope with source, page, and fetched_at?",
+      "options": [
+        "Provenance travels with the data, so 'where did this row come from?' is answerable from the row itself",
+        "The envelope compresses better than the raw record",
+        "APIs require clients to echo metadata back",
+        "It encrypts the payload"
+      ],
+      "answer_index": 0,
+      "explanation": "Bronze-layer discipline: wrap, don't transform. Debugging, backfills, and audits all start from the envelope fields."
+    },
+    {
+      "id": "q6",
+      "question": "A 429 response includes 'Retry-After: 30'. What should a well-behaved client do?",
+      "options": [
+        "Wait the server-specified 30 seconds, overriding its own computed backoff",
+        "Ignore the header — client backoff policy always wins",
+        "Retry immediately since 429 means the request was valid",
+        "Switch to a different IP address"
+      ],
+      "answer_index": 0,
+      "explanation": "Retry-After is the server telling you the exact price of admission. Honoring it is both polite and optimal — your own backoff is only a guess."
+    }
+  ]
+}

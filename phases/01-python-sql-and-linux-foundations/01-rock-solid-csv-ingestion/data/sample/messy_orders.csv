@@ -1,0 +1,11 @@
+order_id;customer;quantity;unit_price;order_date
+1;Ada Lovelace;2;19.99;2026-01-15
+2;Grace Hopper;1;249.00;2026-01-15
+3;Linus;3;9.5
+4;Hedy Lamarr;5;12.00;2026-01-16
+
+5;Katherine J;1;N/A;2026-01-16
+6;Anita Borg;2;15.25;2026-01-17
+7;Radia P;4;7.75;2026-01-17
+8;Annie Easley;1;99.99;2026-13-01
+9;Mary Jackson;2;45.50;2026-01-18

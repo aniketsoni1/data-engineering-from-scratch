@@ -1,0 +1,21 @@
+{
+  "table": "shipments",
+  "snapshot_id": "snap-001",
+  "files": [
+    {
+      "key": "shipments/snapshots/snap-001/region=apac.csv",
+      "bytes": 123,
+      "sha256": "db4b0f144a173fa70130199386b394c4acb71cf9b3168fd9c2d812b6a648781b"
+    },
+    {
+      "key": "shipments/snapshots/snap-001/region=eu.csv",
+      "bytes": 153,
+      "sha256": "9f2f43349327553df025fa66bae214401a5ba47726703ee4ac3449b47ba29dea"
+    },
+    {
+      "key": "shipments/snapshots/snap-001/region=us.csv",
+      "bytes": 151,
+      "sha256": "eebcc568969a161fcfede36915d70e280ffc941aaa4764971e6a7af872ff8a9b"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "lesson": "02-data-modeling-and-relational-design/01-star-schema-from-flat-file",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the 'grain' of a fact table?",
+      "options": [
+        "The precise business event one row represents, stated before any SQL is written",
+        "The number of columns in the table",
+        "The compression codec of the storage format",
+        "The refresh frequency of the pipeline"
+      ],
+      "answer_index": 0,
+      "explanation": "Grain is the contract 'one row = one X'. Aggregations, joins, and tests all depend on it; most modeling bugs are undeclared grain changes."
+    },
+    {
+      "id": "q2",
+      "question": "Why mint surrogate keys instead of using natural keys like email or SKU?",
+      "options": [
+        "Natural keys change, get reused, and can leak PII; warehouse-owned integers never do and enable SCD history",
+        "Integers compress worse but query faster",
+        "SQL cannot join on string columns",
+        "Surrogate keys are required by the CSV format"
+      ],
+      "answer_index": 0,
+      "explanation": "When a customer changes email, a natural-key model orphans their history. Surrogate keys decouple identity from mutable attributes and make SCD2 possible."
+    },
+    {
+      "id": "q3",
+      "question": "A customer changes city. In the star schema, what does the update touch?",
+      "options": [
+        "One row in dim_customer; all fact history keeps pointing at the same key",
+        "Every fact row for that customer",
+        "The date dimension",
+        "Nothing — stars cannot represent changes"
+      ],
+      "answer_index": 0,
+      "explanation": "Facts reference the key, not the attributes. (Whether you overwrite or keep versions is the SCD1/SCD2 choice — see the patterns directory.)"
+    },
+    {
+      "id": "q4",
+      "question": "Why does the lesson assert 'zero orphan foreign keys' as a query instead of relying on database constraints?",
+      "options": [
+        "Columnar/analytical engines typically don't enforce FK constraints, so integrity must be checked as a data quality rule",
+        "Constraints make queries slower by exactly 50%",
+        "Orphans are acceptable in dimensions",
+        "DuckDB has no JOIN support without constraints"
+      ],
+      "answer_index": 0,
+      "explanation": "Most warehouses treat FK declarations as documentation. If you don't assert integrity yourself, nothing does."
+    },
+    {
+      "id": "q5",
+      "question": "Which columns belong in fact_orders?",
+      "options": [
+        "Foreign keys and numeric measures only — descriptions live in dimensions",
+        "Every column from the source, for safety",
+        "Only text attributes",
+        "One JSON blob per order"
+      ],
+      "answer_index": 0,
+      "explanation": "Long-thin facts + short-wide dimensions is the whole shape: facts scale with events, dimensions carry the describable world."
+    },
+    {
+      "id": "q6",
+      "question": "Why is YYYYMMDD an acceptable key for dim_date when 'meaningful keys' are otherwise banned?",
+      "options": [
+        "Dates are immutable and universal, so the smart key stays sortable, partition-friendly, and debuggable with zero change risk",
+        "It compresses better than sequential integers in all engines",
+        "It is required by ISO 8601",
+        "It lets you skip building a date dimension"
+      ],
+      "answer_index": 0,
+      "explanation": "The danger of meaningful keys is that meaning changes. Calendar dates never change meaning, so the debuggability of 20260117 wins."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "lesson": "17-production-readiness/01-pipeline-slos-and-error-budgets",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "stale_feed has a 100% success rate and is BREACHED. What does this teach?",
+      "options": [
+        "Freshness anchors on the last successful run's age — a job that silently stopped being scheduled shows green runs and dead data",
+        "Success rates above 99% are statistically impossible",
+        "The rollup rules contain a bug",
+        "Weekly pipelines cannot be measured"
+      ],
+      "answer_index": 0,
+      "explanation": "Run-level metrics measure the runs that happened. Freshness measures the data's actual age — catching the failure mode where runs stop happening at all."
+    },
+    {
+      "id": "q2",
+      "question": "Why does freshness ignore failed runs when finding the 'last run'?",
+      "options": [
+        "Failed runs produce no data — only a successful run resets the data's age",
+        "Failed runs have corrupted timestamps",
+        "Ignoring them makes the query faster",
+        "Failures are already counted in duration"
+      ],
+      "answer_index": 0,
+      "explanation": "weather_hourly ran twice last night — both failed. Its data is as old as the last SUCCESS. Anchoring freshness on any run would report fresh garbage."
+    },
+    {
+      "id": "q3",
+      "question": "orders_daily averages ~10 minutes per run yet fails its duration SLO. Why?",
+      "options": [
+        "The SLO uses p95, which lands on the 21-minute outlier the mean dilutes — tails are what consumers experience as lateness",
+        "The mean was computed with a bug",
+        "Duration SLOs always use the maximum",
+        "Failed runs inflated the average"
+      ],
+      "answer_index": 0,
+      "explanation": "Six 8-minute runs + one 21-minute run: mean ≈ 10 (looks fine), p95 = 21 (isn't). Percentiles measure the bad day; means hide it."
+    },
+    {
+      "id": "q4",
+      "question": "What does 83.3% error-budget burn MEAN for orders_daily (budget 15%, one failure in eight runs)?",
+      "options": [
+        "Five-sixths of the planned failure tolerance is spent — time to slow risky changes, though nothing is breached yet",
+        "83.3% of runs failed",
+        "The pipeline is 83.3% likely to fail tomorrow",
+        "The budget resets when burn passes 80%"
+      ],
+      "answer_index": 0,
+      "explanation": "Burn = actual failure rate ÷ allowed failure rate = 12.5/15. The budget framing converts 'does one failure matter?' arguments into visible spend against a planned allowance."
+    },
+    {
+      "id": "q5",
+      "question": "Why alert on status TRANSITIONS instead of every failed run?",
+      "options": [
+        "A retried-and-recovered failure that still met freshness is a log line; paging on it trains on-call to ignore pages",
+        "Transitions are cheaper to compute",
+        "Individual failures are private to the pipeline owner",
+        "Alerting systems cannot see individual runs"
+      ],
+      "answer_index": 0,
+      "explanation": "orders_daily failed at 04:00 and recovered by 06:20 within its freshness SLO — the system worked. Alert fatigue is the top killer of observability programs."
+    },
+    {
+      "id": "q6",
+      "question": "Where do correct SLO targets come from?",
+      "options": [
+        "Consumer needs — e.g. 'the dashboard must be fresh by 09:00' backs into a 30h freshness SLO for a daily 04:00 job",
+        "Industry-standard numbers copied from a blog",
+        "Whatever the pipeline currently achieves",
+        "The orchestrator's default settings"
+      ],
+      "answer_index": 0,
+      "explanation": "SLOs are promises to consumers, so consumers define 'good enough'. (Current performance is the input for whether the promise is affordable — not for what it should be.)"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  {"id": "e1", "type": "PushEvent", "actor": {"login": "ada"}, "repo": {"name": "org/proj"},
+   "created_at": "2026-06-01T09:00:00Z", "payload": {"size": 3}},
+  {"id": "e2", "type": "PullRequestEvent", "actor": {"login": "grace"}, "repo": {"name": "org/proj"},
+   "created_at": "2026-06-01T10:30:00Z", "payload": {"action": "opened"}}
+]

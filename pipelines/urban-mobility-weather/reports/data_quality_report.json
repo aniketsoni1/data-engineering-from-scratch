@@ -1,0 +1,101 @@
+{
+  "pipeline": "urban-mobility-weather",
+  "summary": {
+    "total": 13,
+    "passed": 12,
+    "critical_failures": 0
+  },
+  "results": [
+    {
+      "dataset": "silver_trips",
+      "name": "not_null(ride_id,started_at,start_station_id)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 nulls"
+    },
+    {
+      "dataset": "silver_trips",
+      "name": "unique(ride_id)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 duplicate keys"
+    },
+    {
+      "dataset": "silver_trips",
+      "name": "accepted_values(member_type)",
+      "severity": "warn",
+      "passed": false,
+      "details": "3 rows outside ['member', 'casual']"
+    },
+    {
+      "dataset": "silver_trips",
+      "name": "row_count_between(80,100000)",
+      "severity": "critical",
+      "passed": true,
+      "details": "114 rows"
+    },
+    {
+      "dataset": "silver_trips",
+      "name": "no_duplicate_rows",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 surplus rows"
+    },
+    {
+      "dataset": "silver_trips",
+      "name": "schema",
+      "severity": "critical",
+      "passed": true,
+      "details": "matches"
+    },
+    {
+      "dataset": "silver_weather",
+      "name": "not_null(observed_at,temperature_c)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 nulls"
+    },
+    {
+      "dataset": "silver_weather",
+      "name": "row_count_between(60,100)",
+      "severity": "critical",
+      "passed": true,
+      "details": "72 rows"
+    },
+    {
+      "dataset": "silver_weather",
+      "name": "no_duplicate_rows",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 surplus rows"
+    },
+    {
+      "dataset": "gold_daily",
+      "name": "not_null(date,trips,avg_temp_c)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 nulls"
+    },
+    {
+      "dataset": "gold_daily",
+      "name": "unique(date)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 duplicate keys"
+    },
+    {
+      "dataset": "gold_daily",
+      "name": "row_count_between(1,400)",
+      "severity": "critical",
+      "passed": true,
+      "details": "3 rows"
+    },
+    {
+      "dataset": "gold_daily",
+      "name": "referential_integrity(date->silver_trips.trip_date)",
+      "severity": "critical",
+      "passed": true,
+      "details": "0 orphans"
+    }
+  ]
+}

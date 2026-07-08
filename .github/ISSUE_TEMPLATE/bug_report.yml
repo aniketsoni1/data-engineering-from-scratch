@@ -1,0 +1,36 @@
+name: Bug report
+description: A lesson, script, workflow, or pipeline is broken.
+title: "[bug]: "
+labels: [bug]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where is the bug?
+      description: Path to the lesson, script, or workflow.
+      placeholder: phases/05-batch-pipelines/01-idempotent-batch-pipeline
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, what did you get instead?
+      placeholder: |
+        Ran: pytest phases/05-batch-pipelines/01-idempotent-batch-pipeline
+        Expected: 7 passed
+        Got: ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS: Ubuntu 24.04 / Python: 3.12.3 / duckdb: 1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: shell

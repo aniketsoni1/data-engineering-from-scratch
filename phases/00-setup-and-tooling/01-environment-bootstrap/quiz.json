@@ -1,0 +1,77 @@
+{
+  "lesson": "00-setup-and-tooling/01-environment-bootstrap",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the doctor run a tiny DuckDB ETL instead of only checking that packages import?",
+      "options": [
+        "Import checks prove existence, but only running real behaviour proves the stack works end-to-end",
+        "DuckDB requires a query before it can be imported",
+        "Import checks are slower than running queries",
+        "The ETL warms up caches so later pipelines run faster"
+      ],
+      "answer_index": 0,
+      "explanation": "A corrupted wheel or broken native library can import fine and still fail at runtime. A behavioural smoke test catches the failure class import checks cannot."
+    },
+    {
+      "id": "q2",
+      "question": "Why must version strings be parsed into integer tuples before comparing?",
+      "options": [
+        "Because as strings, '9.0.0' compares greater than '15.0.0'",
+        "Because Python cannot compare strings at all",
+        "Because version strings always contain letters",
+        "Because tuples use less memory than strings"
+      ],
+      "answer_index": 0,
+      "explanation": "Lexicographic comparison goes character by character, so '9' beats '1' and '9.0.0' > '15.0.0'. Numeric tuples compare correctly: (15,0,0) > (9,0,0)."
+    },
+    {
+      "id": "q3",
+      "question": "The doctor keeps running after a check fails instead of stopping. Why?",
+      "options": [
+        "An engineer debugging a box wants the complete damage report, not just the first error",
+        "Stopping early would leak database connections",
+        "Python cannot exit from inside a loop",
+        "Later checks fix problems found by earlier ones"
+      ],
+      "answer_index": 0,
+      "explanation": "Short-circuiting forces fix-rerun-fix-rerun loops. Reporting everything at once turns five debugging cycles into one."
+    },
+    {
+      "id": "q4",
+      "question": "Which pinning strategy does this lesson recommend?",
+      "options": [
+        "Floors (>=) for libraries and curricula, exact pins (==) for deployed pipelines",
+        "Exact pins everywhere, always",
+        "No version constraints anywhere — latest is greatest",
+        "Floors for production, exact pins for libraries"
+      ],
+      "answer_index": 0,
+      "explanation": "Libraries must coexist with other packages, so floors keep them flexible. A deployed pipeline is an application: pin exactly and upgrade deliberately."
+    },
+    {
+      "id": "q5",
+      "question": "Why is the expected smoke-ETL output committed as a file instead of asserted inline in code?",
+      "options": [
+        "It makes the output an explicit, reviewable data contract that non-programmers can also read",
+        "JSON files execute faster than Python assertions",
+        "Inline assertions are not allowed by pytest",
+        "Committed files are automatically encrypted"
+      ],
+      "answer_index": 0,
+      "explanation": "Expected-output files are data contracts. Diffs to them show up in code review as data changes, which is exactly the visibility you want."
+    },
+    {
+      "id": "q6",
+      "question": "Why should a doctor script never auto-install missing packages?",
+      "options": [
+        "It would turn a read-only diagnostic into an unaudited machine-mutating side effect",
+        "pip cannot be called from Python scripts",
+        "Auto-installing is always slower than manual installing",
+        "Doctors would then require root privileges to run"
+      ],
+      "answer_index": 0,
+      "explanation": "Diagnostics must be safe to run anywhere, including production. The moment a doctor mutates the machine, nobody can trust or reason about what it did."
+    }
+  ]
+}

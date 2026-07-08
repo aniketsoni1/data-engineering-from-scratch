@@ -1,0 +1,28 @@
+# Optional: a real local streaming stack for phase 12 experiments.
+# Redpanda is a Kafka-compatible broker in a single container - no ZooKeeper.
+# NOT required by any test or workflow; the curriculum runs fully without it.
+#
+#   docker compose -f docker/docker-compose.streaming.yml up -d
+#   docker exec -it redpanda rpk topic create rides
+#   docker exec -it redpanda rpk topic produce rides   # paste JSON events
+#   docker exec -it redpanda rpk topic consume rides
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v24.1.7
+    container_name: redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=1G
+      - --overprovisioned
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://localhost:9092
+    ports:
+      - "9092:9092"   # Kafka API
+      - "9644:9644"   # admin / metrics
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 10s
+      timeout: 5s
+      retries: 6

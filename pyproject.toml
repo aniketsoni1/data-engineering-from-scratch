@@ -1,0 +1,28 @@
+# Central tooling configuration. The repo is a curriculum, not an installable
+# package, so [project] exists mainly to document metadata and Python floor.
+[project]
+name = "data-engineering-from-scratch"
+version = "1.0.0"
+description = "An open-source, hands-on Data Engineering curriculum: 20 phases from fundamentals to production."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aniket Soni" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["outputs"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: import sorting, UP: modernize syntax
+select = ["E", "F", "W", "I", "UP"]
+# E501 handled by the formatter; long doc-strings/URLs are allowed to breathe
+ignore = ["E501", "UP017"]  # UP017: keep timezone.utc — repo floor is 3.11 but timezone.utc is fine everywhere
+
+[tool.pytest.ini_options]
+# importlib mode lets every lesson keep its own code/tests/test_main.py
+# without package __init__.py files or module-name collisions.
+addopts = "-q --import-mode=importlib"
+testpaths = ["phases", "patterns", "pipelines", "capstones"]
+norecursedirs = [".git", ".venv", "data", "outputs", "docs", "_workdir"]

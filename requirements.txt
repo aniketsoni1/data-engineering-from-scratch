@@ -1,0 +1,10 @@
+# Core data engineering stack — local-first, no paid services required.
+duckdb>=1.0.0          # embedded analytical database (the workhorse of this repo)
+pandas>=2.1.0          # dataframe manipulation where SQL is not the best fit
+pyarrow>=15.0.0        # Parquet / Arrow columnar formats
+PyYAML>=6.0.1          # pipeline + data-quality rule configuration
+requests>=2.31.0       # API ingestion lessons and the sample pipeline
+
+# Development / CI tooling
+pytest>=8.0.0          # every lesson, pattern, pipeline and capstone ships tests
+ruff>=0.4.0            # linting + formatting (single fast tool)

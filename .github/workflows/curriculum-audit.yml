@@ -1,0 +1,56 @@
+# ============================================================================
+# curriculum-audit — the curriculum's own data-quality checks
+# Every lesson is validated against the lesson contract in AGENTS.md:
+# required files, docs frontmatter, tests, quiz schema, catalog freshness,
+# and README counts. Runs on pushes/PRs touching curriculum content.
+# ============================================================================
+name: curriculum-audit
+
+on:
+  push:
+    branches: [main]
+    paths: ["phases/**", "patterns/**", "capstones/**", "scripts/**", "README.md", "ROADMAP.md"]
+  pull_request:
+    paths: ["phases/**", "patterns/**", "capstones/**", "scripts/**", "README.md", "ROADMAP.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curriculum-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: lesson contract + catalog + README counts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # 1. Structural audit: every lesson has docs/en.md (+frontmatter),
+      #    code/main.py, >=5 tests, sample & expected data, artifact, quiz.
+      - name: Audit lesson contract
+        run: python scripts/audit_lessons.py
+
+      # 2. Quiz schema: exactly 6 questions, valid shape, answers in range.
+      - name: Validate quizzes
+        run: python scripts/validate_quiz_schema.py
+
+      # 3. Catalog: outputs/index.json must match what is on disk.
+      - name: Check catalog freshness
+        run: python scripts/build_catalog.py --check
+
+      # 4. README badges/tables must match reality (lesson & phase counts).
+      - name: Check README counts
+        run: python scripts/check_readme_counts.py

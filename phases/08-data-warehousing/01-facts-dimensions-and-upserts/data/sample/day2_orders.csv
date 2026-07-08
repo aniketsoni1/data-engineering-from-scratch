@@ -1,0 +1,4 @@
+order_id,customer_email,customer_name,customer_tier,product_sku,quantity,unit_price,order_date
+7005,ada@example.com,Ada Lovelace,platinum,SKU-002,1,129.50,2026-05-02
+7006,hedy@example.com,Hedy Lamarr,silver,SKU-003,6,4.25,2026-05-02
+7007,grace@example.com,Grace Hopper,silver,SKU-404,1,55.00,2026-05-02

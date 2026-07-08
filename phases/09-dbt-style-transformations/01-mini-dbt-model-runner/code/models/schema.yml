@@ -1,0 +1,20 @@
+# Declarative model tests — the dbt idea in its smallest useful form.
+# Each test compiles to one SQL query that returns VIOLATING rows;
+# zero rows returned = test passed.
+models:
+  stg_customers:
+    tests:
+      - {type: not_null, column: customer_id}
+      - {type: unique, column: customer_id}
+      - {type: accepted_values, column: country_code, values: [GB, US, AT, DE, FR]}
+  stg_orders:
+    tests:
+      - {type: not_null, column: order_id}
+      - {type: unique, column: order_id}
+      - {type: not_null, column: customer_id}
+      - {type: accepted_values, column: status, values: [completed, pending, returned]}
+      - {type: relationships, column: customer_id, to: stg_customers, to_column: customer_id}
+  mart_customer_revenue:
+    tests:
+      - {type: unique, column: customer_id}
+      - {type: not_null, column: completed_revenue}

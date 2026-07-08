@@ -1,0 +1,30 @@
+# The metrics layer: every business number defined ONCE, as data.
+# expr is the SQL aggregate; dimensions are the allowed GROUP BYs;
+# filter is an optional canonical WHERE clause baked into the definition.
+table: gold_orders
+metrics:
+  - name: total_revenue
+    description: Gross revenue before refunds.
+    expr: ROUND(SUM(revenue), 2)
+    dimensions: [order_date, region, channel]
+
+  - name: net_revenue
+    description: Revenue minus refunds — THE number finance reports.
+    expr: ROUND(SUM(revenue) - SUM(refunds), 2)
+    dimensions: [order_date, region, channel]
+
+  - name: total_orders
+    description: Order count.
+    expr: SUM(orders)
+    dimensions: [order_date, region, channel]
+
+  - name: avg_order_value
+    description: Net revenue per order (ratio metric — never average averages).
+    expr: ROUND((SUM(revenue) - SUM(refunds)) / SUM(orders), 2)
+    dimensions: [order_date, region, channel]
+
+  - name: web_revenue
+    description: Gross revenue from the web channel only (baked-in filter).
+    expr: ROUND(SUM(revenue), 2)
+    dimensions: [order_date, region]
+    filter: "channel = 'web'"

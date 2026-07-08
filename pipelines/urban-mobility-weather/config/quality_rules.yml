@@ -1,0 +1,37 @@
+# Declarative quality rules for the pipeline's silver + gold layers.
+# severity: critical gates the pipeline (--strict); warn is reported only.
+# NOTE: the 'staff' member_type planted in the fixtures makes the
+# accepted_values WARN fire on purpose — reports should show real findings.
+datasets:
+  - name: silver_trips
+    format: parquet
+    path: data/silver/trips/*/*.parquet
+    checks:
+      - {type: not_null, columns: [ride_id, started_at, start_station_id], severity: critical}
+      - {type: unique, column: ride_id, severity: critical}
+      - {type: accepted_values, column: member_type,
+         values: [member, casual], severity: warn}
+      - {type: row_count_between, min: 80, max: 100000, severity: critical}
+      - {type: no_duplicate_rows, severity: critical}
+      - {type: schema,
+         columns: [ride_id, started_at, ended_at, start_station_id,
+                   end_station_id, member_type, duration_min, trip_date],
+         severity: critical}
+
+  - name: silver_weather
+    format: parquet
+    path: data/silver/weather/*/*.parquet
+    checks:
+      - {type: not_null, columns: [observed_at, temperature_c], severity: critical}
+      - {type: row_count_between, min: 60, max: 100, severity: critical}
+      - {type: no_duplicate_rows, severity: critical}
+
+  - name: gold_daily
+    format: csv
+    path: data/gold/daily_mobility_weather.csv
+    checks:
+      - {type: not_null, columns: [date, trips, avg_temp_c], severity: critical}
+      - {type: unique, column: date, severity: critical}
+      - {type: row_count_between, min: 1, max: 400, severity: critical}
+      - {type: referential_integrity, column: date,
+         ref_dataset: silver_trips, ref_column: trip_date, severity: critical}

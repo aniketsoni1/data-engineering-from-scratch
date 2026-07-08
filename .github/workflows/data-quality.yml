@@ -1,0 +1,61 @@
+# ============================================================================
+# data-quality — run the declarative DQ framework against sample datasets
+# Fails the build if any CRITICAL rule fails; WARN rules are reported only.
+# Publishes Markdown + JSON quality reports as build artifacts.
+# ============================================================================
+name: data-quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pipelines/**"
+      - "scripts/generate_data_quality_report.py"
+  pull_request:
+    paths:
+      - "pipelines/**"
+      - "scripts/generate_data_quality_report.py"
+  workflow_dispatch:
+  schedule:
+    # Daily 06:03 UTC freshness/quality sweep over the sample lake.
+    - cron: "3 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: run declarative quality rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Build the lake first so quality checks always have fresh data,
+      # then run every rule in the pipeline's quality config.
+      # --strict exits non-zero if any rule marked severity=critical fails.
+      - name: Rebuild sample lake (offline fixtures)
+        run: python scripts/run_sample_pipeline.py
+
+      - name: Run data quality rules (strict)
+        run: python scripts/generate_data_quality_report.py --strict
+
+      - name: Upload quality reports
+        if: always()   # publish the report even when checks fail — that's the point
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-report-${{ github.run_id }}
+          path: |
+            pipelines/urban-mobility-weather/reports/data_quality_report.md
+            pipelines/urban-mobility-weather/reports/data_quality_report.json
+          retention-days: 30
+          if-no-files-found: error

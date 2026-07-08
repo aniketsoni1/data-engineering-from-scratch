@@ -1,0 +1,9 @@
+sub_id,customer,plan,mrr,started_at,cancelled_at
+s001,acme,pro,99.00,2026-01-10,
+s002,globex,basic,29.00,2026-01-15,2026-04-02
+s003,initech,pro,99.00,2026-02-01,
+s004,umbrella,enterprise,499.00,2026-02-20,
+s005,hooli,basic,29.00,2026-03-05,2026-05-11
+s006,acme,basic,29.00,2026-03-18,
+s007,stark,pro,99.00,2026-04-01,
+s008,wayne,enterprise,499.00,2026-04-15,

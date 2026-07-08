@@ -1,0 +1,9 @@
+shipment_id,region,status,weight_kg,shipped_date
+sh001,eu,delivered,12.5,2026-06-01
+sh002,us,in_transit,3.2,2026-06-01
+sh003,eu,delivered,7.8,2026-06-02
+sh004,apac,delivered,21.0,2026-06-02
+sh005,us,delivered,5.5,2026-06-02
+sh006,eu,in_transit,9.1,2026-06-03
+sh007,apac,delivered,14.3,2026-06-03
+sh008,us,returned,2.2,2026-06-03

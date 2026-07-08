@@ -1,0 +1,77 @@
+{
+  "lesson": "12-streaming-data-engineering/01-micro-batch-windows-and-watermarks",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the difference between event time and processing time?",
+      "options": [
+        "Event time is when something happened (in the event); processing time is when your system learned about it",
+        "Event time is UTC, processing time is local time",
+        "They are synonyms in micro-batch systems",
+        "Processing time is always earlier than event time"
+      ],
+      "answer_index": 0,
+      "explanation": "Buffering, retries, and network delays mean arrival order lies about occurrence order. Every windowing decision must choose which clock it lives on."
+    },
+    {
+      "id": "q2",
+      "question": "What claim does a watermark of 10:01:45 encode?",
+      "options": [
+        "The system believes (almost) all events with timestamps up to 10:01:45 have arrived, so older windows may finalize",
+        "No event may carry a timestamp after 10:01:45",
+        "Processing is currently 1:45 behind real time",
+        "The next batch will arrive at 10:01:45"
+      ],
+      "answer_index": 0,
+      "explanation": "Watermark = max event time seen − allowed lateness: a heuristic completeness claim that converts 'wait forever' into 'wait this long, then finalize'."
+    },
+    {
+      "id": "q3",
+      "question": "Event e06 (10:00:40) arrived in a later batch than events after it, yet was counted normally. Why?",
+      "options": [
+        "Its window was still open — the watermark had not passed the window's end when e06 was processed",
+        "The engine sorts all events before processing",
+        "Events with clicks > 1 are exempt from lateness",
+        "It was counted in the wrong window as a compromise"
+      ],
+      "answer_index": 0,
+      "explanation": "Late in processing time ≠ too late. Allowed lateness exists precisely to absorb this common case without any correction machinery."
+    },
+    {
+      "id": "q4",
+      "question": "Why does a too-late event go to a side output instead of updating the closed window?",
+      "options": [
+        "The window's aggregate was already published as final; mutating it silently changes numbers consumers may have acted on",
+        "Closed windows are stored in read-only memory",
+        "Side outputs compress better than windows",
+        "Late events are always duplicates"
+      ],
+      "answer_index": 0,
+      "explanation": "Finality is a promise. The side output makes lateness explicit and handleable (reconcile, correct with versioning, or drop with metrics) instead of invisible."
+    },
+    {
+      "id": "q5",
+      "question": "Inside process_batch, events are routed BEFORE the watermark advances. What bug does reversing that order create?",
+      "options": [
+        "An in-batch straggler could close its own window first and then be wrongly rejected as late",
+        "The watermark would move backwards",
+        "Windows would overlap each other",
+        "Nothing — the order is stylistic"
+      ],
+      "answer_index": 0,
+      "explanation": "If the batch's newest event advances the watermark first, an older event in the SAME batch may find its window freshly closed. Route first, then advance: the order is load-bearing."
+    },
+    {
+      "id": "q6",
+      "question": "Raising allowed lateness from 30s to 10 minutes trades what for what?",
+      "options": [
+        "More complete finalized windows in exchange for slower finalization (and more open-window state)",
+        "Lower CPU usage for higher memory usage only",
+        "Faster dashboards for less accurate timestamps",
+        "Nothing — lateness only affects logging"
+      ],
+      "answer_index": 0,
+      "explanation": "Lateness is the latency/completeness dial: windows stay open longer, catch more stragglers, finalize later, and hold more state. A business decision wearing an engineering parameter."
+    }
+  ]
+}

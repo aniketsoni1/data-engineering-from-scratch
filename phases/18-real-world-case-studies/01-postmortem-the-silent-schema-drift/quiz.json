@@ -1,0 +1,77 @@
+{
+  "lesson": "18-real-world-case-studies/01-postmortem-the-silent-schema-drift",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why is the rename detection labeled 'likely rename — CONFIRM with producer'?",
+      "options": [
+        "Positional pairing is a heuristic; honest tooling separates observed facts (removed/added) from inference (renamed)",
+        "Producers legally must approve all renames",
+        "The regex cannot read column names reliably",
+        "Renames are impossible to detect in CSV"
+      ],
+      "answer_index": 0,
+      "explanation": "The diff KNOWS columns were removed and added. That a pair constitutes a rename is a guess — a good one, but shipping guesses as facts is how fixes create new incidents."
+    },
+    {
+      "id": "q2",
+      "question": "Why run blast_radius BEFORE writing any fix?",
+      "options": [
+        "Knowing exactly which consumers are impacted scopes the fix, the comms, and the verification — order_counts.sql provably needed nothing",
+        "Fixes are not allowed without a ticket",
+        "The blast radius changes the SQL syntax of the fix",
+        "It delays the fix so the producer can act first"
+      ],
+      "answer_index": 0,
+      "explanation": "Incidents are scoped with facts. Two impacted consumers get the adapter + verification; one provably-clean consumer gets left alone; stakeholders get an accurate impact list."
+    },
+    {
+      "id": "q3",
+      "question": "What makes the adapter VIEW the right immediate fix rather than editing three consumer queries?",
+      "options": [
+        "One choke point absorbs the drift: consumers keep their contract unchanged, and the fix is one reviewable object with a planned retirement",
+        "Views execute faster than tables",
+        "Consumer queries are read-only files",
+        "SQL views bypass the need for testing"
+      ],
+      "answer_index": 0,
+      "explanation": "N consumer edits = N chances to diverge. The adapter restores the old contract in one place — and its existence is visible, dated, and removable once the real contract lands."
+    },
+    {
+      "id": "q4",
+      "question": "The 'usd' vs 'USD' bug was only found during the fix. What general rule does that teach?",
+      "options": [
+        "Schema drift and value drift travel together — after any schema event, re-run accepted-values checks, and close with parity arithmetic",
+        "Currencies should be stored as integers",
+        "Lowercase data is always a producer bug",
+        "UPPER() should be applied to every column defensively"
+      ],
+      "answer_index": 0,
+      "explanation": "A serializer change that renames columns often changes value formatting too. Parity checking (adapted == raw truth) is what surfaced the second bug hiding behind the first."
+    },
+    {
+      "id": "q5",
+      "question": "What single control would have converted this 5-day incident into a one-hour Monday event?",
+      "options": [
+        "A critical-severity schema rule on the external feed, failing the load on column drift (phase 10)",
+        "A faster dashboard refresh interval",
+        "Reading the partner's email sooner",
+        "Storing the feed as Parquet instead of CSV"
+      ],
+      "answer_index": 0,
+      "explanation": "The email is a process hope; the schema check is a control. Monday's load fails loudly with a precise diff, before any consumer computes anything wrong."
+    },
+    {
+      "id": "q6",
+      "question": "Why does the postmortem template demand 'contributing causes (plural)'?",
+      "options": [
+        "Real incidents are conjunctions — control gap AND process gap AND architecture gap; single root causes are comforting fiction that yields one fix instead of four",
+        "Plural causes distribute blame across teams",
+        "Templates require at least five bullet points",
+        "Regulators mandate multiple causes"
+      ],
+      "answer_index": 0,
+      "explanation": "This incident needed a missing check, an unread announcement, direct raw-table access, AND unvalidated values to hurt. Fix only one and the next drift still lands."
+    }
+  ]
+}

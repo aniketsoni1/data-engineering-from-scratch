@@ -1,0 +1,7 @@
+{
+  "example_assessment": {
+    "score_pct": 72.5,
+    "verdict": "polish",
+    "interpretation": "Strong engineering core (idempotency 4/4); documentation and operations need a pass before shipping."
+  }
+}

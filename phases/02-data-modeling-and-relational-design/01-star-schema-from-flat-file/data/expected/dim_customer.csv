@@ -1,0 +1,5 @@
+customer_key,customer_email,customer_name,customer_city
+1,ada@example.com,Ada Lovelace,London
+2,grace@example.com,Grace Hopper,Arlington
+3,hedy@example.com,Hedy Lamarr,Vienna
+4,mary@example.com,Mary Jackson,Hampton

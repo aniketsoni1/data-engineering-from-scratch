@@ -1,0 +1,5 @@
+customer_id,customer_name,country_code,completed_orders,completed_revenue
+c01,Ada Lovelace,GB,2,138.20
+c02,Grace Hopper,US,1,89.50
+c03,Hedy Lamarr,AT,1,300.25
+c04,Mary Jackson,US,1,62.00

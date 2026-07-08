@@ -1,0 +1,9 @@
+graph LR
+    mart_plan_counts --> mart_marketing_export
+    stg_signups --> mart_marketing_export
+    stg_signups --> mart_plan_counts
+    raw_signups --> stg_signups
+    class mart_marketing_export tainted
+    class mart_plan_counts tainted
+    class stg_signups tainted
+    classDef tainted fill:#f8d7da,stroke:#dc3545

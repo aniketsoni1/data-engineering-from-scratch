@@ -1,0 +1,23 @@
+{
+  "comment": "Three micro-batches of page events. Timestamps are event time (when it happened), batch order is processing time (when it arrived). Batch 2 contains a late event from 10:00:40; batch 3 contains one too late to accept.",
+  "batches": [
+    [
+      {"event_id": "e01", "user": "u1", "ts": "2026-06-10T10:00:05", "clicks": 1},
+      {"event_id": "e02", "user": "u2", "ts": "2026-06-10T10:00:20", "clicks": 2},
+      {"event_id": "e03", "user": "u1", "ts": "2026-06-10T10:00:55", "clicks": 1},
+      {"event_id": "e04", "user": "u3", "ts": "2026-06-10T10:01:10", "clicks": 3}
+    ],
+    [
+      {"event_id": "e05", "user": "u2", "ts": "2026-06-10T10:01:30", "clicks": 1},
+      {"event_id": "e06", "user": "u1", "ts": "2026-06-10T10:00:40", "clicks": 2},
+      {"event_id": "e07", "user": "u3", "ts": "2026-06-10T10:02:05", "clicks": 1},
+      {"event_id": "e08", "user": "u2", "ts": "2026-06-10T10:02:15", "clicks": 2}
+    ],
+    [
+      {"event_id": "e09", "user": "u1", "ts": "2026-06-10T10:02:40", "clicks": 1},
+      {"event_id": "e10", "user": "u9", "ts": "2026-06-10T10:00:10", "clicks": 5},
+      {"event_id": "e11", "user": "u3", "ts": "2026-06-10T10:03:05", "clicks": 2},
+      {"event_id": "e12", "user": "u2", "ts": "2026-06-10T10:03:20", "clicks": 1}
+    ]
+  ]
+}

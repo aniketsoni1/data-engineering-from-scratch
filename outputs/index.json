@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "repo": "data-engineering-from-scratch",
+  "counts": {
+    "phases": 20,
+    "lessons": 20,
+    "estimated_total_minutes": 2370
+  },
+  "tags": [
+    "adapters",
+    "apis",
+    "arrow",
+    "atomic-writes",
+    "atomicity",
+    "backoff",
+    "batch",
+    "bi",
+    "bronze-silver-gold",
+    "capstones",
+    "case-study",
+    "checkpoints",
+    "cicd",
+    "cloud",
+    "columnar",
+    "compression",
+    "csv",
+    "dag",
+    "data-lake",
+    "data-modeling",
+    "data-quality",
+    "dbt",
+    "deduplication",
+    "dimensional-modeling",
+    "duckdb",
+    "encodings",
+    "environments",
+    "error-budget",
+    "error-handling",
+    "event-time",
+    "file-formats",
+    "freshness",
+    "gdpr",
+    "golden-files",
+    "governance",
+    "idempotency",
+    "incident-response",
+    "ingestion",
+    "invariants",
+    "late-data",
+    "lineage",
+    "manifests",
+    "medallion",
+    "mermaid",
+    "metrics-layer",
+    "object-storage",
+    "observability",
+    "orchestration",
+    "pagination",
+    "parquet",
+    "partitioning",
+    "pii",
+    "portfolio",
+    "postmortem",
+    "pytest",
+    "python",
+    "reliability",
+    "reruns",
+    "resume",
+    "retries",
+    "rubric",
+    "rules-engine",
+    "s3",
+    "scd1",
+    "scheduling",
+    "schema-drift",
+    "schema-tests",
+    "security",
+    "semantic-layer",
+    "serving",
+    "sessionization",
+    "setup",
+    "slo",
+    "sql",
+    "sql-models",
+    "star-schema",
+    "state",
+    "streaming",
+    "surrogate-keys",
+    "table-formats",
+    "testing",
+    "tooling",
+    "transformations",
+    "unknown-member",
+    "upserts",
+    "validation",
+    "warehousing",
+    "watermarks",
+    "window-functions",
+    "windows",
+    "yaml"
+  ],
+  "tools": [
+    "csv",
+    "duckdb",
+    "github-actions",
+    "parquet",
+    "pyarrow",
+    "pytest",
+    "python",
+    "requests",
+    "sql",
+    "venv",
+    "yaml"
+  ],
+  "phases": [
+    {
+      "slug": "00-setup-and-tooling",
+      "title": "Setup and Tooling",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-environment-bootstrap",
+          "title": "Environment Bootstrap — the Data Engineer's Doctor Script",
+          "difficulty": "beginner",
+          "estimated_time_minutes": 60,
+          "tags": [
+            "duckdb",
+            "environments",
+            "setup",
+            "tooling"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "venv"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/00-setup-and-tooling/01-environment-bootstrap/docs/en.md",
+            "code": "phases/00-setup-and-tooling/01-environment-bootstrap/code/main.py",
+            "tests": "phases/00-setup-and-tooling/01-environment-bootstrap/code/tests/test_main.py",
+            "quiz": "phases/00-setup-and-tooling/01-environment-bootstrap/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "01-python-sql-and-linux-foundations",
+      "title": "Python SQL and Linux Foundations",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-rock-solid-csv-ingestion",
+          "title": "Rock-Solid CSV Ingestion",
+          "difficulty": "beginner",
+          "estimated_time_minutes": 90,
+          "tags": [
+            "csv",
+            "encodings",
+            "error-handling",
+            "ingestion",
+            "python"
+          ],
+          "tools": [
+            "csv",
+            "duckdb",
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/01-python-sql-and-linux-foundations/01-rock-solid-csv-ingestion/docs/en.md",
+            "code": "phases/01-python-sql-and-linux-foundations/01-rock-solid-csv-ingestion/code/main.py",
+            "tests": "phases/01-python-sql-and-linux-foundations/01-rock-solid-csv-ingestion/code/tests/test_main.py",
+            "quiz": "phases/01-python-sql-and-linux-foundations/01-rock-solid-csv-ingestion/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "02-data-modeling-and-relational-design",
+      "title": "Data Modeling and Relational Design",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-star-schema-from-flat-file",
+          "title": "Star Schema from a Flat File",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "data-modeling",
+            "dimensional-modeling",
+            "star-schema",
+            "surrogate-keys"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "sql"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/02-data-modeling-and-relational-design/01-star-schema-from-flat-file/docs/en.md",
+            "code": "phases/02-data-modeling-and-relational-design/01-star-schema-from-flat-file/code/main.py",
+            "tests": "phases/02-data-modeling-and-relational-design/01-star-schema-from-flat-file/code/tests/test_main.py",
+            "quiz": "phases/02-data-modeling-and-relational-design/01-star-schema-from-flat-file/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "03-file-formats-and-storage",
+      "title": "File Formats and Storage",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-csv-json-parquet-showdown",
+          "title": "CSV vs JSON vs Parquet: the Format Showdown",
+          "difficulty": "beginner",
+          "estimated_time_minutes": 90,
+          "tags": [
+            "arrow",
+            "columnar",
+            "compression",
+            "file-formats",
+            "parquet"
+          ],
+          "tools": [
+            "duckdb",
+            "pyarrow",
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/03-file-formats-and-storage/01-csv-json-parquet-showdown/docs/en.md",
+            "code": "phases/03-file-formats-and-storage/01-csv-json-parquet-showdown/code/main.py",
+            "tests": "phases/03-file-formats-and-storage/01-csv-json-parquet-showdown/code/tests/test_main.py",
+            "quiz": "phases/03-file-formats-and-storage/01-csv-json-parquet-showdown/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "04-apis-and-data-ingestion",
+      "title": "APIs and Data Ingestion",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-resilient-api-ingestion",
+          "title": "Resilient API Ingestion",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "apis",
+            "backoff",
+            "checkpoints",
+            "ingestion",
+            "pagination",
+            "retries"
+          ],
+          "tools": [
+            "python",
+            "requests"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/04-apis-and-data-ingestion/01-resilient-api-ingestion/docs/en.md",
+            "code": "phases/04-apis-and-data-ingestion/01-resilient-api-ingestion/code/main.py",
+            "tests": "phases/04-apis-and-data-ingestion/01-resilient-api-ingestion/code/tests/test_main.py",
+            "quiz": "phases/04-apis-and-data-ingestion/01-resilient-api-ingestion/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "05-batch-pipelines",
+      "title": "Batch Pipelines",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-idempotent-batch-pipeline",
+          "title": "The Idempotent Batch Pipeline",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "atomic-writes",
+            "batch",
+            "idempotency",
+            "manifests",
+            "reruns"
+          ],
+          "tools": [
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/05-batch-pipelines/01-idempotent-batch-pipeline/docs/en.md",
+            "code": "phases/05-batch-pipelines/01-idempotent-batch-pipeline/code/main.py",
+            "tests": "phases/05-batch-pipelines/01-idempotent-batch-pipeline/code/tests/test_main.py",
+            "quiz": "phases/05-batch-pipelines/01-idempotent-batch-pipeline/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "06-data-lake-and-medallion-architecture",
+      "title": "Data Lake and Medallion Architecture",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-bronze-silver-gold-local-lake",
+          "title": "Bronze, Silver, Gold: a Medallion Lake on Your Laptop",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "bronze-silver-gold",
+            "data-lake",
+            "medallion",
+            "parquet",
+            "partitioning"
+          ],
+          "tools": [
+            "duckdb",
+            "parquet",
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/06-data-lake-and-medallion-architecture/01-bronze-silver-gold-local-lake/docs/en.md",
+            "code": "phases/06-data-lake-and-medallion-architecture/01-bronze-silver-gold-local-lake/code/main.py",
+            "tests": "phases/06-data-lake-and-medallion-architecture/01-bronze-silver-gold-local-lake/code/tests/test_main.py",
+            "quiz": "phases/06-data-lake-and-medallion-architecture/01-bronze-silver-gold-local-lake/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "07-duckdb-and-analytical-sql",
+      "title": "DuckDB and Analytical SQL",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-window-functions-that-matter",
+          "title": "Window Functions That Matter",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "deduplication",
+            "duckdb",
+            "sessionization",
+            "sql",
+            "window-functions"
+          ],
+          "tools": [
+            "duckdb",
+            "sql"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/07-duckdb-and-analytical-sql/01-window-functions-that-matter/docs/en.md",
+            "code": "phases/07-duckdb-and-analytical-sql/01-window-functions-that-matter/code/main.py",
+            "tests": "phases/07-duckdb-and-analytical-sql/01-window-functions-that-matter/code/tests/test_main.py",
+            "quiz": "phases/07-duckdb-and-analytical-sql/01-window-functions-that-matter/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "08-data-warehousing",
+      "title": "Data Warehousing",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-facts-dimensions-and-upserts",
+          "title": "Facts, Dimensions & Upserts",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "scd1",
+            "surrogate-keys",
+            "unknown-member",
+            "upserts",
+            "warehousing"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "sql"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/08-data-warehousing/01-facts-dimensions-and-upserts/docs/en.md",
+            "code": "phases/08-data-warehousing/01-facts-dimensions-and-upserts/code/main.py",
+            "tests": "phases/08-data-warehousing/01-facts-dimensions-and-upserts/code/tests/test_main.py",
+            "quiz": "phases/08-data-warehousing/01-facts-dimensions-and-upserts/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "09-dbt-style-transformations",
+      "title": "dbt Style Transformations",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-mini-dbt-model-runner",
+          "title": "A Mini dbt — SQL Models, refs, and Declarative Tests",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 150,
+          "tags": [
+            "dag",
+            "dbt",
+            "schema-tests",
+            "sql-models",
+            "transformations"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "sql",
+            "yaml"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/09-dbt-style-transformations/01-mini-dbt-model-runner/docs/en.md",
+            "code": "phases/09-dbt-style-transformations/01-mini-dbt-model-runner/code/main.py",
+            "tests": "phases/09-dbt-style-transformations/01-mini-dbt-model-runner/code/tests/test_main.py",
+            "quiz": "phases/09-dbt-style-transformations/01-mini-dbt-model-runner/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "10-data-quality-and-observability",
+      "title": "Data Quality and Observability",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-declarative-quality-rules",
+          "title": "Declarative Data Quality Rules",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 150,
+          "tags": [
+            "data-quality",
+            "freshness",
+            "observability",
+            "rules-engine",
+            "schema-drift"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "yaml"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/10-data-quality-and-observability/01-declarative-quality-rules/docs/en.md",
+            "code": "phases/10-data-quality-and-observability/01-declarative-quality-rules/code/main.py",
+            "tests": "phases/10-data-quality-and-observability/01-declarative-quality-rules/code/tests/test_main.py",
+            "quiz": "phases/10-data-quality-and-observability/01-declarative-quality-rules/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "11-orchestration-and-scheduling",
+      "title": "Orchestration and Scheduling",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-build-a-dag-orchestrator",
+          "title": "Build a DAG Orchestrator",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 150,
+          "tags": [
+            "dag",
+            "orchestration",
+            "resume",
+            "retries",
+            "scheduling",
+            "state"
+          ],
+          "tools": [
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/11-orchestration-and-scheduling/01-build-a-dag-orchestrator/docs/en.md",
+            "code": "phases/11-orchestration-and-scheduling/01-build-a-dag-orchestrator/code/main.py",
+            "tests": "phases/11-orchestration-and-scheduling/01-build-a-dag-orchestrator/code/tests/test_main.py",
+            "quiz": "phases/11-orchestration-and-scheduling/01-build-a-dag-orchestrator/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "12-streaming-data-engineering",
+      "title": "Streaming Data Engineering",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-micro-batch-windows-and-watermarks",
+          "title": "Micro-Batches, Windows & Watermarks",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 150,
+          "tags": [
+            "event-time",
+            "late-data",
+            "streaming",
+            "watermarks",
+            "windows"
+          ],
+          "tools": [
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/12-streaming-data-engineering/01-micro-batch-windows-and-watermarks/docs/en.md",
+            "code": "phases/12-streaming-data-engineering/01-micro-batch-windows-and-watermarks/code/main.py",
+            "tests": "phases/12-streaming-data-engineering/01-micro-batch-windows-and-watermarks/code/tests/test_main.py",
+            "quiz": "phases/12-streaming-data-engineering/01-micro-batch-windows-and-watermarks/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "13-cloud-data-engineering-patterns",
+      "title": "Cloud Data Engineering Patterns",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-storage-abstraction-and-manifest-commits",
+          "title": "Storage Abstraction & Manifest Commits",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "atomicity",
+            "cloud",
+            "manifests",
+            "object-storage",
+            "s3",
+            "table-formats"
+          ],
+          "tools": [
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/13-cloud-data-engineering-patterns/01-storage-abstraction-and-manifest-commits/docs/en.md",
+            "code": "phases/13-cloud-data-engineering-patterns/01-storage-abstraction-and-manifest-commits/code/main.py",
+            "tests": "phases/13-cloud-data-engineering-patterns/01-storage-abstraction-and-manifest-commits/code/tests/test_main.py",
+            "quiz": "phases/13-cloud-data-engineering-patterns/01-storage-abstraction-and-manifest-commits/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "14-cicd-for-data-pipelines",
+      "title": "CI/CD for Data Pipelines",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-the-data-test-pyramid",
+          "title": "The Data Test Pyramid",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "cicd",
+            "golden-files",
+            "invariants",
+            "pytest",
+            "testing"
+          ],
+          "tools": [
+            "github-actions",
+            "pytest",
+            "python"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/14-cicd-for-data-pipelines/01-the-data-test-pyramid/docs/en.md",
+            "code": "phases/14-cicd-for-data-pipelines/01-the-data-test-pyramid/code/main.py",
+            "tests": "phases/14-cicd-for-data-pipelines/01-the-data-test-pyramid/code/tests/test_main.py",
+            "quiz": "phases/14-cicd-for-data-pipelines/01-the-data-test-pyramid/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "15-security-governance-and-lineage",
+      "title": "Security Governance and Lineage",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-pii-scanning-and-sql-lineage",
+          "title": "PII Scanning & SQL Lineage",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "gdpr",
+            "governance",
+            "lineage",
+            "mermaid",
+            "pii",
+            "security"
+          ],
+          "tools": [
+            "python",
+            "sql"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/15-security-governance-and-lineage/01-pii-scanning-and-sql-lineage/docs/en.md",
+            "code": "phases/15-security-governance-and-lineage/01-pii-scanning-and-sql-lineage/code/main.py",
+            "tests": "phases/15-security-governance-and-lineage/01-pii-scanning-and-sql-lineage/code/tests/test_main.py",
+            "quiz": "phases/15-security-governance-and-lineage/01-pii-scanning-and-sql-lineage/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "16-serving-analytics-and-bi",
+      "title": "Serving Analytics and Bi",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-metrics-layer-from-yaml",
+          "title": "A Metrics Layer from YAML",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "bi",
+            "metrics-layer",
+            "semantic-layer",
+            "serving",
+            "yaml"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "yaml"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/16-serving-analytics-and-bi/01-metrics-layer-from-yaml/docs/en.md",
+            "code": "phases/16-serving-analytics-and-bi/01-metrics-layer-from-yaml/code/main.py",
+            "tests": "phases/16-serving-analytics-and-bi/01-metrics-layer-from-yaml/code/tests/test_main.py",
+            "quiz": "phases/16-serving-analytics-and-bi/01-metrics-layer-from-yaml/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "17-production-readiness",
+      "title": "Production Readiness",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-pipeline-slos-and-error-budgets",
+          "title": "Pipeline SLOs & Error Budgets",
+          "difficulty": "advanced",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "error-budget",
+            "freshness",
+            "observability",
+            "reliability",
+            "slo"
+          ],
+          "tools": [
+            "python",
+            "yaml"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/17-production-readiness/01-pipeline-slos-and-error-budgets/docs/en.md",
+            "code": "phases/17-production-readiness/01-pipeline-slos-and-error-budgets/code/main.py",
+            "tests": "phases/17-production-readiness/01-pipeline-slos-and-error-budgets/code/tests/test_main.py",
+            "quiz": "phases/17-production-readiness/01-pipeline-slos-and-error-budgets/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "18-real-world-case-studies",
+      "title": "Real World Case Studies",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-postmortem-the-silent-schema-drift",
+          "title": "Postmortem: the Silent Schema Drift",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 120,
+          "tags": [
+            "adapters",
+            "case-study",
+            "incident-response",
+            "postmortem",
+            "schema-drift"
+          ],
+          "tools": [
+            "duckdb",
+            "python",
+            "sql"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/18-real-world-case-studies/01-postmortem-the-silent-schema-drift/docs/en.md",
+            "code": "phases/18-real-world-case-studies/01-postmortem-the-silent-schema-drift/code/main.py",
+            "tests": "phases/18-real-world-case-studies/01-postmortem-the-silent-schema-drift/code/tests/test_main.py",
+            "quiz": "phases/18-real-world-case-studies/01-postmortem-the-silent-schema-drift/quiz.json"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "19-capstone-projects",
+      "title": "Capstone Projects",
+      "lesson_count": 1,
+      "lessons": [
+        {
+          "slug": "01-capstone-launchpad",
+          "title": "Capstone Launchpad",
+          "difficulty": "intermediate",
+          "estimated_time_minutes": 90,
+          "tags": [
+            "capstones",
+            "portfolio",
+            "rubric",
+            "validation"
+          ],
+          "tools": [
+            "python",
+            "yaml"
+          ],
+          "artifact": "outputs/artifact.md",
+          "paths": {
+            "docs": "phases/19-capstone-projects/01-capstone-launchpad/docs/en.md",
+            "code": "phases/19-capstone-projects/01-capstone-launchpad/code/main.py",
+            "tests": "phases/19-capstone-projects/01-capstone-launchpad/code/tests/test_main.py",
+            "quiz": "phases/19-capstone-projects/01-capstone-launchpad/quiz.json"
+          }
+        }
+      ]
+    }
+  ]
+}

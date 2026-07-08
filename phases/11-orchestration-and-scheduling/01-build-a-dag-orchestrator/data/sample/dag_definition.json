@@ -1,0 +1,38 @@
+{
+  "dag": "mini-elt",
+  "tasks": {
+    "extract": {
+      "deps": [],
+      "retries": 0
+    },
+    "validate": {
+      "deps": [
+        "extract"
+      ],
+      "retries": 0
+    },
+    "transform": {
+      "deps": [
+        "extract"
+      ],
+      "retries": 2
+    },
+    "load": {
+      "deps": [
+        "transform",
+        "validate"
+      ],
+      "retries": 0
+    },
+    "report": {
+      "deps": [
+        "load"
+      ],
+      "retries": 0
+    },
+    "cleanup": {
+      "deps": [],
+      "retries": 0
+    }
+  }
+}

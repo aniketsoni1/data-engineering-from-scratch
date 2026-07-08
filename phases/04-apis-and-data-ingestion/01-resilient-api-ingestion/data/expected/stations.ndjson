@@ -1,0 +1,7 @@
+{"fetched_at":"2026-01-20T00:00:00Z","page":1,"record":{"docks":24,"lat":51.5074,"lon":-0.1278,"name":"Riverside North","station_id":"S001"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":1,"record":{"docks":16,"lat":51.5155,"lon":-0.0922,"name":"Market Square","station_id":"S002"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":1,"record":{"docks":32,"lat":51.5246,"lon":-0.134,"name":"University Gate","station_id":"S003"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":2,"record":{"docks":20,"lat":51.5033,"lon":-0.0195,"name":"Harbor Steps","station_id":"S004"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":2,"record":{"docks":12,"lat":51.4613,"lon":-0.1156,"name":"Old Mill Lane","station_id":"S005"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":2,"record":{"docks":28,"lat":51.5138,"lon":-0.0984,"name":"Cathedral Close","station_id":"S006"},"source":"fixture://stations"}
+{"fetched_at":"2026-01-20T00:00:00Z","page":3,"record":{"docks":18,"lat":51.4787,"lon":-0.2956,"name":"Botanic Garden","station_id":"S007"},"source":"fixture://stations"}

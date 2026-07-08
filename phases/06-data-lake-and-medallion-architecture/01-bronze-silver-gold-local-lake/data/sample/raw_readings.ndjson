@@ -1,0 +1,14 @@
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-01 08:00:00","temperature_c":99.9,"humidity_pct":41.0}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-01 12:00:00","temperature_c":22.4,"humidity_pct":40.0}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-01 16:00:00","temperature_c":21.9,"humidity_pct":42.5}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-01 08:00:00","temperature_c":19.8,"humidity_pct":55.0}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-01 12:00:00","temperature_c":20.6,"humidity_pct":53.1}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T04:00:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-01 16:00:00","temperature_c":null,"humidity_pct":54.0}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T05:30:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-01 08:00:00","temperature_c":21.7,"humidity_pct":41.0}}
+{"source":"iot-gw-1","fetched_at":"2026-03-02T05:30:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-01 12:00:00","temperature_c":20.6,"humidity_pct":53.1}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-02 08:00:00","temperature_c":20.1,"humidity_pct":44.0}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-101","reading_ts":"2026-03-02 12:00:00","temperature_c":23.3,"humidity_pct":39.2}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-02 08:00:00","temperature_c":18.9,"humidity_pct":57.7}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-102","reading_ts":"2026-03-02 12:00:00","temperature_c":21.2,"humidity_pct":52.0}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-103","reading_ts":"2026-03-02 08:00:00","temperature_c":16.4,"humidity_pct":61.3}}
+{"source":"iot-gw-2","fetched_at":"2026-03-03T04:00:00Z","record":{"sensor_id":"S-103","reading_ts":"2026-03-02 12:00:00","temperature_c":17.8,"humidity_pct":59.9}}

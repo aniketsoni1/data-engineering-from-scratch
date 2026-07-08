@@ -1,0 +1,77 @@
+{
+  "lesson": "13-cloud-data-engineering-patterns/01-storage-abstraction-and-manifest-commits",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why can't 'write files to a temp dir, then rename the dir' work on S3?",
+      "options": [
+        "Object stores have no atomic directory rename — 'directories' are just shared key prefixes",
+        "S3 renames are atomic but too slow",
+        "Temp directories are billed at a higher rate",
+        "S3 keys cannot contain slashes"
+      ],
+      "answer_index": 0,
+      "explanation": "The laptop trick (tmp + os.replace) depends on filesystem semantics object stores don't offer. That gap is exactly what manifest commits fill."
+    },
+    {
+      "id": "q2",
+      "question": "In the commit ritual, why must the manifest write be the LAST action?",
+      "options": [
+        "The manifest swap IS the commit — a crash before it leaves readers on the old snapshot with zero cleanup needed",
+        "Manifests are the largest files and upload slowest",
+        "Object stores require alphabetical write order",
+        "Writing it first would overwrite the data files"
+      ],
+      "answer_index": 0,
+      "explanation": "All staged data is invisible until the pointer flips. Order is the entire mechanism: data first, pointer last, atomicity from a single small write."
+    },
+    {
+      "id": "q3",
+      "question": "How do readers avoid seeing files from a torn (half-finished) commit?",
+      "options": [
+        "They resolve the manifest first and read only the keys it lists — unreferenced files are invisible by construction",
+        "They retry reads until file counts stabilize",
+        "They filter out files newer than 5 minutes",
+        "The store hides incomplete uploads automatically"
+      ],
+      "answer_index": 0,
+      "explanation": "Never discover files by listing the data prefix. Manifest-first reading turns 'ignore partial garbage' from a heuristic into a structural guarantee."
+    },
+    {
+      "id": "q4",
+      "question": "What failure mode do the per-file sha256 checksums in the manifest convert?",
+      "options": [
+        "Silent corruption (wrong numbers downstream) into a loud read-time error",
+        "Slow uploads into fast uploads",
+        "Large manifests into small manifests",
+        "Duplicate files into deduplicated files"
+      ],
+      "answer_index": 0,
+      "explanation": "A flipped bit at rest would otherwise flow into aggregates unnoticed. Verification makes the blast radius one failed read instead of one wrong quarterly report."
+    },
+    {
+      "id": "q5",
+      "question": "Why does pipeline code depend on the five-method ObjectStore interface instead of calling boto3 directly?",
+      "options": [
+        "Vendor calls become one adapter class, so laptop/MinIO/S3/GCS is a config change and tests run without any cloud",
+        "boto3 is licensed for production use only",
+        "Interfaces make Python code run faster",
+        "Direct calls cannot upload files larger than 5GB"
+      ],
+      "answer_index": 0,
+      "explanation": "Same injection move as the Transport in the API lesson: depend on a small protocol, adapt per environment, test the logic offline forever."
+    },
+    {
+      "id": "q6",
+      "question": "What do Iceberg/Delta/Hudi add on top of the manifest-commit kernel you built?",
+      "options": [
+        "Snapshot history/time travel, schema evolution, statistics, compaction, and safe concurrent writers via pointer CAS",
+        "A different storage API that avoids manifests entirely",
+        "Compression, which plain Parquet lacks",
+        "A requirement to run Spark clusters"
+      ],
+      "answer_index": 0,
+      "explanation": "The kernel — immutable files + atomic pointer swap — is identical. The products industrialize it: multiple snapshots retained, optimistic concurrency, metadata trees for pruning."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+customer_key,customer_email,customer_name,customer_tier
+1,mary@example.com,Mary Jackson,bronze
+2,ada@example.com,Ada Lovelace,platinum
+3,grace@example.com,Grace Hopper,silver
+4,hedy@example.com,Hedy Lamarr,silver

@@ -1,0 +1,5 @@
+order_id,customer_email,customer_name,customer_tier,product_sku,quantity,unit_price,order_date
+7001,ada@example.com,Ada Lovelace,gold,SKU-001,1,89.00,2026-05-01
+7002,grace@example.com,Grace Hopper,silver,SKU-002,2,129.50,2026-05-01
+7003,ada@example.com,Ada Lovelace,gold,SKU-003,4,4.25,2026-05-01
+7004,mary@example.com,Mary Jackson,bronze,SKU-001,1,89.00,2026-05-01

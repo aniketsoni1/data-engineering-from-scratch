@@ -1,0 +1,23 @@
+# Declarative data-quality rules. severity: critical blocks the pipeline;
+# warn is reported but does not gate. The 'express' status below is a
+# deliberately failing WARN rule so the sample report shows a real finding.
+datasets:
+  - name: orders
+    path: orders.csv
+    checks:
+      - {type: not_null, columns: [order_id, customer_id, amount], severity: critical}
+      - {type: unique, column: order_id, severity: critical}
+      - {type: accepted_values, column: status,
+         values: [completed, pending, returned], severity: warn}
+      - {type: row_count_between, min: 5, max: 100000, severity: critical}
+      - {type: freshness, column: ordered_at, max_age_days: 30, severity: critical}
+      - {type: no_duplicate_rows, severity: warn}
+      - {type: schema, columns: [order_id, customer_id, status, amount, ordered_at],
+         severity: critical}
+      - {type: referential_integrity, column: customer_id,
+         ref_dataset: customers, ref_column: customer_id, severity: critical}
+  - name: customers
+    path: customers.csv
+    checks:
+      - {type: unique, column: customer_id, severity: critical}
+      - {type: not_null, columns: [customer_id, name], severity: critical}

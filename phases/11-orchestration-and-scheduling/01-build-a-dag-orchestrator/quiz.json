@@ -1,0 +1,77 @@
+{
+  "lesson": "11-orchestration-and-scheduling/01-build-a-dag-orchestrator",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Transform fails. Why must load and report be SKIPPED rather than allowed to run?",
+      "options": [
+        "They would consume stale or missing upstream output and publish wrong data that looks fresh",
+        "Running them would use too much CPU",
+        "SKIPPED states compress the logs",
+        "The scheduler cannot start tasks after any failure"
+      ],
+      "answer_index": 0,
+      "explanation": "The skip cascade is a correctness mechanism: downstream tasks' inputs are undefined after an upstream failure. Silent staleness is worse than visible absence."
+    },
+    {
+      "id": "q2",
+      "question": "Why does the orchestrator save state after EVERY task instead of once at the end?",
+      "options": [
+        "A crash mid-run then leaves an accurate resume point; end-only saves lose all progress on any crash",
+        "Smaller JSON files parse faster",
+        "The filesystem requires frequent syncs",
+        "It prevents tasks from running in parallel"
+      ],
+      "answer_index": 0,
+      "explanation": "State-per-task bounds the blast radius of a crash to one task. It is the orchestration equivalent of the checkpoint-per-page rule from the API lesson."
+    },
+    {
+      "id": "q3",
+      "question": "Resume re-runs only non-successful tasks. What TWO contracts make this safe?",
+      "options": [
+        "Tasks are idempotent, and tasks communicate through storage rather than process memory",
+        "Tasks are fast, and tasks are written in Python",
+        "Tasks log verbosely, and tasks run as root",
+        "Tasks have no dependencies, and tasks never fail"
+      ],
+      "answer_index": 0,
+      "explanation": "Idempotency makes re-execution harmless; storage-based IO makes upstream outputs available to a new process. The lesson's sabotage test proves the second contract by deleting a file."
+    },
+    {
+      "id": "q4",
+      "question": "In the failed run, validate SUCCEEDED even though its sibling transform failed. Why is that the right behaviour?",
+      "options": [
+        "Validate does not depend on transform; halting unrelated branches converts one failure into total failure for no correctness gain",
+        "Validation tasks are exempt from failures by convention",
+        "The scheduler ran validate before reading transform's state",
+        "It is a bug the lesson chooses to ignore"
+      ],
+      "answer_index": 0,
+      "explanation": "Blast radius should follow dependency edges exactly. Partial progress preserves work (and diagnostic signal) — only descendants of the failure are suspect."
+    },
+    {
+      "id": "q5",
+      "question": "Why do unknown dependencies and cycles raise at validate() time rather than during execution?",
+      "options": [
+        "They are structural bugs knowable before running anything; failing at deploy time is cheaper than failing at 3 a.m. mid-run",
+        "Python cannot catch exceptions inside loops",
+        "Runtime checks would slow tasks by 50%",
+        "Cycles resolve themselves if executed twice"
+      ],
+      "answer_index": 0,
+      "explanation": "Everything checkable statically should fail statically. A cycle discovered mid-run may have already executed tasks against undefined inputs."
+    },
+    {
+      "id": "q6",
+      "question": "What is the relationship between the schedule (cron) and the DAG in a well-designed system?",
+      "options": [
+        "The schedule only decides WHEN to trigger a run; the DAG defines WHAT happens — the two are independent concerns",
+        "The cron expression is part of each task's retry policy",
+        "The DAG must be regenerated for every scheduled run",
+        "Schedules replace dependencies between tasks"
+      ],
+      "answer_index": 0,
+      "explanation": "Coupling them ('task B runs at 3:15 because A finishes around 3') recreates the hidden-dependency bug orchestrators exist to kill. Time triggers; edges order."
+    }
+  ]
+}

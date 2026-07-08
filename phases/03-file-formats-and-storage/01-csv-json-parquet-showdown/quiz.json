@@ -1,0 +1,77 @@
+{
+  "lesson": "03-file-formats-and-storage/01-csv-json-parquet-showdown",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why do analytical queries run faster against columnar formats like Parquet?",
+      "options": [
+        "Queries touching few columns read only those columns' bytes, plus min/max stats let engines skip whole row groups",
+        "Columnar files are always cached in RAM by the OS",
+        "Parquet stores data pre-sorted by every column",
+        "Columnar formats skip parsing because they contain no data types"
+      ],
+      "answer_index": 0,
+      "explanation": "Two mechanisms: column pruning (read 2 of 40 columns → ~5% of I/O) and row-group skipping via embedded statistics."
+    },
+    {
+      "id": "q2",
+      "question": "Why did JSONL come out LARGER than the equivalent CSV in this lesson?",
+      "options": [
+        "Every JSON record repeats every key name, a per-row tax CSV pays only once in the header",
+        "JSON numbers are stored in binary",
+        "JSONL adds a checksum to each line",
+        "The JSON writer used a wider text encoding"
+      ],
+      "answer_index": 0,
+      "explanation": "Row-oriented JSON carries its schema in every record. With short values and long-ish keys, key repetition dominates file size."
+    },
+    {
+      "id": "q3",
+      "question": "What makes dictionary encoding so effective on the event_type column?",
+      "options": [
+        "Low cardinality: a handful of distinct strings repeat thousands of times, so values become small integer codes",
+        "It sorts the column alphabetically first",
+        "It only works on timestamp columns",
+        "It removes NULL values from storage"
+      ],
+      "answer_index": 0,
+      "explanation": "Dictionary encoding stores each distinct string once plus an integer per row — repeated categorical values compress to almost nothing, before general compression even runs."
+    },
+    {
+      "id": "q4",
+      "question": "What does 'schema on write' give you that 'schema on read' cannot?",
+      "options": [
+        "Types are negotiated once at write time and travel with the data, so every reader agrees forever",
+        "Faster writes in all cases",
+        "Smaller files in all cases",
+        "Freedom to change types without coordination"
+      ],
+      "answer_index": 0,
+      "explanation": "CSV re-infers types on every read — and different readers infer differently. Parquet embeds the schema, ending the argument."
+    },
+    {
+      "id": "q5",
+      "question": "How do you prove a CSV→Parquet migration is complete before deleting the CSVs?",
+      "options": [
+        "Run identical aggregations (counts, distinct keys, sums) against both copies and require identical answers",
+        "Compare file sizes — smaller means success",
+        "Open both files in a text editor",
+        "Check that the Parquet file is newer than the CSV"
+      ],
+      "answer_index": 0,
+      "explanation": "Parity checks are the only evidence that survives an audit. This lesson's summarize() runs one query through DuckDB against every format for exactly this purpose."
+    },
+    {
+      "id": "q6",
+      "question": "Why is a directory of millions of tiny Parquet files a performance problem?",
+      "options": [
+        "Per-file open/metadata/footer overhead dominates, and engines cannot amortize reads — compaction into larger files fixes it",
+        "Parquet directories above 100 files are unsupported",
+        "Small files disable compression",
+        "File systems silently merge small files, corrupting data"
+      ],
+      "answer_index": 0,
+      "explanation": "Every file costs a metadata fetch and footer parse. 'Small-files disease' is one of the most common lake pathologies; compaction is the cure (phase 06)."
+    }
+  ]
+}

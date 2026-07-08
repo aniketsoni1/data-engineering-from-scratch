@@ -1,0 +1,20 @@
+# Urban Mobility × Weather — pipeline configuration.
+# All paths are relative to the pipeline root; tests override the root.
+pipeline: urban-mobility-weather
+run:
+  default_run_date: "2026-06-04"     # day after the fixture window
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  fixtures: data/raw_fixtures
+  reports: reports
+weather:
+  # Berlin — used by --live mode against the free, keyless Open-Meteo API.
+  latitude: 52.52
+  longitude: 13.405
+  timezone: UTC
+  start_date: "2026-06-01"
+  end_date: "2026-06-03"
+trips:
+  window_days: 3

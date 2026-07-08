@@ -1,0 +1,6 @@
+product_key,product_sku,product_name,category,unit_price
+1,SKU-001,Mechanical Keyboard,electronics,89.0
+2,SKU-002,USB-C Dock,electronics,129.5
+3,SKU-003,Notebook A5,stationery,4.25
+4,SKU-004,Espresso Beans 1kg,grocery,18.9
+5,SKU-005,Desk Lamp,home,32.0

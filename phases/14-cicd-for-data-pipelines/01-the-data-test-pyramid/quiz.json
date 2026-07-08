@@ -1,0 +1,77 @@
+{
+  "lesson": "14-cicd-for-data-pipelines/01-the-data-test-pyramid",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why do data pipelines need golden-file tests when unit tests already pass?",
+      "options": [
+        "Pipelines fail by producing wrong DATA from correct-looking code; only output-level comparison catches silent semantic drift",
+        "Golden files run faster than unit tests",
+        "Unit tests cannot read CSV files",
+        "Golden files replace the need for code review"
+      ],
+      "answer_index": 0,
+      "explanation": "The <= vs < incident: the function does what it says, and what it says is now wrong. Reviewed expected outputs catch meaning changes, not just mechanics."
+    },
+    {
+      "id": "q2",
+      "question": "What makes assert_row_conservation stronger than asserting count == 6?",
+      "options": [
+        "kept + filtered == inputs stays true as fixtures evolve and structurally catches unaccounted row loss",
+        "It runs in constant time",
+        "Magic numbers are forbidden by pytest",
+        "It also validates column types"
+      ],
+      "answer_index": 0,
+      "explanation": "Conservation expresses the actual invariant: rows may be deliberately filtered, never silently lost. Hardcoded counts rot; the equation doesn't."
+    },
+    {
+      "id": "q3",
+      "question": "CI fails on a golden diff after your refactor. The output change is intentional. What is the correct move?",
+      "options": [
+        "Regenerate the golden in the same PR, show the data diff in the PR body, and get it reviewed as a data change",
+        "Edit the golden by hand until CI passes",
+        "Delete the golden test — it slowed you down",
+        "Force-merge with admin rights"
+      ],
+      "answer_index": 0,
+      "explanation": "Goldens are data contracts. Intentional changes are fine — visibly, reviewably. Hand-edits to silence CI defeat the entire mechanism."
+    },
+    {
+      "id": "q4",
+      "question": "Which bug class does the L2 component layer catch that L1 cannot?",
+      "options": [
+        "Wiring and IO problems — delimiters, headers, encodings, paths — that only appear when real files flow through a whole stage",
+        "Off-by-one errors in date logic",
+        "Slow SQL queries",
+        "Merge conflicts"
+      ],
+      "answer_index": 0,
+      "explanation": "Pure functions never open files. The component layer is where the CSV dialect, tmp-dir plumbing, and writer settings get exercised."
+    },
+    {
+      "id": "q5",
+      "question": "Why should test fixtures be tiny and adversarial rather than sampled from production?",
+      "options": [
+        "Every row exists to trigger a specific edge, the file stays reviewable, and tests stay deterministic and PII-free",
+        "Production data is always too clean for testing",
+        "Small files upload to CI faster, which is the main concern",
+        "pytest limits fixtures to 100 rows"
+      ],
+      "answer_index": 0,
+      "explanation": "The 8-row fixture has a cancels-today row and a starts-today row ON PURPOSE. Random samples test nothing in particular and leak data."
+    },
+    {
+      "id": "q6",
+      "question": "One test asserts that ci.yml exists and contains 'pytest'. What is it guarding against?",
+      "options": [
+        "The pyramid silently losing its top — tests that exist but are no longer wired into CI protect nothing",
+        "YAML syntax errors in unrelated workflows",
+        "Developers running tests locally",
+        "GitHub renaming the Actions product"
+      ],
+      "answer_index": 0,
+      "explanation": "A refactor that renames workflows or drops the pytest step turns the whole suite into decoration. L4 tests the wiring itself — meta, cheap, and worth it."
+    }
+  ]
+}

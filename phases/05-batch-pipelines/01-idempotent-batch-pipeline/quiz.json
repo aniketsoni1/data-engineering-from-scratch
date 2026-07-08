@@ -1,0 +1,77 @@
+{
+  "lesson": "05-batch-pipelines/01-idempotent-batch-pipeline",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What makes os.replace() the right final step of a safe file write?",
+      "options": [
+        "Rename is atomic on the same filesystem, so readers observe the old file or the new one, never a partial write",
+        "It is faster than write() for large files",
+        "It automatically compresses the file",
+        "It retries failed writes in the background"
+      ],
+      "answer_index": 0,
+      "explanation": "The data is fully written to a temp file first; the rename is a single atomic metadata operation. Crash before the rename = old data intact; after = new data intact."
+    },
+    {
+      "id": "q2",
+      "question": "Why must the partition key be the logical date parameter rather than today()?",
+      "options": [
+        "So Tuesday's job rerun on Thursday still writes Tuesday's partition — and backfills become a loop over dates",
+        "Because today() is slower to compute",
+        "Because filesystems reject directories named after the current date",
+        "So partitions sort alphabetically"
+      ],
+      "answer_index": 0,
+      "explanation": "Wall-clock coupling makes reruns write to the wrong place. Logical dates make time an explicit input, which is the foundation of reruns and backfills."
+    },
+    {
+      "id": "q3",
+      "question": "The rerun found the same input fingerprint and an existing output. What does the job do?",
+      "options": [
+        "Appends a 'skipped' ledger entry and does no other work",
+        "Rewrites the partition anyway to be safe",
+        "Deletes the ledger and starts fresh",
+        "Raises an error to alert the operator"
+      ],
+      "answer_index": 0,
+      "explanation": "Same input + output present = work already done. Skipping makes reruns nearly free while the ledger keeps the audit trail complete."
+    },
+    {
+      "id": "q4",
+      "question": "Why is append-on-rerun described as 'data corruption by design'?",
+      "options": [
+        "Every retry or rerun duplicates rows, silently inflating downstream aggregates",
+        "Appending fragments files on disk",
+        "Appends bypass file permissions",
+        "Appended rows lose their column headers"
+      ],
+      "answer_index": 0,
+      "explanation": "Orchestrators retry as a matter of course. If retries append, ordinary infrastructure hiccups become double-counted revenue."
+    },
+    {
+      "id": "q5",
+      "question": "Why does render_partition sort rows before writing?",
+      "options": [
+        "Byte-stable output: identical input must produce identical bytes, enabling diff-based rerun verification",
+        "Sorted CSVs parse faster",
+        "The CSV format requires sorted rows",
+        "To place the header row correctly"
+      ],
+      "answer_index": 0,
+      "explanation": "Determinism down to the byte lets you PROVE idempotency with a file diff — the strongest and simplest possible test."
+    },
+    {
+      "id": "q6",
+      "question": "The ledger says 'written' but the partition file was deleted by an operator. What should the next run do?",
+      "options": [
+        "Rewrite the partition — skip logic requires fingerprint match AND output existence",
+        "Skip, because the ledger is the source of truth",
+        "Crash, because the state is inconsistent",
+        "Restore the file from the ledger contents"
+      ],
+      "answer_index": 0,
+      "explanation": "The ledger records history; the filesystem is current state. Skip only when both agree the work is done — that's why the code checks partition.is_file()."
+    }
+  ]
+}

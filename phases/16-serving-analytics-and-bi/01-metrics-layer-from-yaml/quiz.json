@@ -1,0 +1,77 @@
+{
+  "lesson": "16-serving-analytics-and-bi/01-metrics-layer-from-yaml",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What problem does defining metrics in YAML actually solve?",
+      "options": [
+        "Every consumer compiles from ONE reviewed definition, so 'three dashboards, three net revenues' becomes impossible",
+        "YAML queries execute faster than SQL",
+        "It hides SQL from analysts",
+        "It encrypts business logic"
+      ],
+      "answer_index": 0,
+      "explanation": "The layer is a governance mechanism wearing an engineering costume: one definition, one owner, one diff to review when meaning changes."
+    },
+    {
+      "id": "q2",
+      "question": "Why is avg_order_value defined as SUM(net)/SUM(orders) in one expr rather than computed from daily AOVs?",
+      "options": [
+        "Averaging averages weights all days equally regardless of volume — the ratio must be recomputed from components at every grain",
+        "SUM is faster than AVG in DuckDB",
+        "Daily AOVs are not stored in the table",
+        "It makes the YAML file shorter"
+      ],
+      "answer_index": 0,
+      "explanation": "A 10-order day and a 1000-order day are not equal witnesses. One-expr ratio metrics make the classic mistake structurally impossible."
+    },
+    {
+      "id": "q3",
+      "question": "Requesting web_revenue grouped by channel raises DimensionNotAllowedError. Why is that correct?",
+      "options": [
+        "The metric's definition already fixes channel='web'; grouping by channel is a category error the compiler should catch, not silently serve",
+        "channel has too many distinct values to group by",
+        "Filters and GROUP BY cannot coexist in SQL",
+        "The error is a bug the lesson keeps for teaching"
+      ],
+      "answer_index": 0,
+      "explanation": "Allowed-dimension lists encode what a metric MEANS. Serving a nonsensical grouping quietly would reintroduce exactly the ambiguity the layer exists to kill."
+    },
+    {
+      "id": "q4",
+      "question": "Why does every metric need one hand-computed test value?",
+      "options": [
+        "A metrics layer nobody verified once is centralized wrongness — the hand check anchors the definition to reality",
+        "pytest requires numeric literals",
+        "Hand checks make queries faster",
+        "Auditors only accept manual arithmetic"
+      ],
+      "answer_index": 0,
+      "explanation": "Centralization amplifies whatever it serves — right or wrong. One human-summed value per metric (like eu=21252.25 here) is cheap insurance."
+    },
+    {
+      "id": "q5",
+      "question": "Finance changes what net_revenue means. What is the safe rollout?",
+      "options": [
+        "Version it (net_revenue_v2), run both through a deprecation window, announce, then retire v1",
+        "Silently update the expr — the layer guarantees consistency anyway",
+        "Add a WHERE clause in affected dashboards",
+        "Rename the column in the gold table"
+      ],
+      "answer_index": 0,
+      "explanation": "Consistency isn't the only goal — continuity of meaning is. Silent redefinition makes week-over-week comparisons lie while looking consistent."
+    },
+    {
+      "id": "q6",
+      "question": "The lesson serves metrics as CSV, JSON, and a static HTML page. What is the point being made?",
+      "options": [
+        "Serving is the easy part once definitions are centralized — consistency comes from the layer, not from the BI tool",
+        "HTML dashboards outperform BI tools",
+        "CSV is the only format finance accepts",
+        "Static files cannot go stale"
+      ],
+      "answer_index": 0,
+      "explanation": "All three consumers compile from the same YAML. Whether the last mile is Tableau, a file, or an API is an ergonomics choice, not a correctness one."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Self-assessment for a capstone, scored 0-4 per dimension:
+# 0=absent 1=token 2=basic 3=solid 4=production-minded
+assessment:
+  data_quality_checks: 3
+  testing: 3
+  idempotency: 4
+  documentation: 2
+  operations: 2

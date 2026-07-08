@@ -1,0 +1,77 @@
+{
+  "lesson": "19-capstone-projects/01-capstone-launchpad",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the rubric put 50% of the weight on data quality + testing?",
+      "options": [
+        "They are the signals reviewers actually look for and the habits this curriculum exists to build — features without them demonstrate the absence of the skill",
+        "They are the easiest dimensions to score",
+        "Documentation cannot be measured",
+        "Idempotency only matters in production"
+      ],
+      "answer_index": 0,
+      "explanation": "A working demo proves you can code. Checks and tests prove you can be trusted with data. The weights are the curriculum's closing argument."
+    },
+    {
+      "id": "q2",
+      "question": "What is a 'walking skeleton' and why build it first?",
+      "options": [
+        "The thinnest end-to-end path (source → bronze → silver → gold → one number) built on day one, so integration risk dies first and every later step improves a working system",
+        "A project plan with all milestones",
+        "The database schema without data",
+        "A README describing the future architecture"
+      ],
+      "answer_index": 0,
+      "explanation": "Scope-death happens when integration is deferred. With a skeleton, 'it works end-to-end' is true from day one and stays true."
+    },
+    {
+      "id": "q3",
+      "question": "Why must capstones commit offline fixtures even when using live public APIs?",
+      "options": [
+        "CI and reviewers must never depend on someone else's uptime — fixtures make tests deterministic forever (phase 04's rule)",
+        "Public APIs forbid automated access",
+        "Fixtures make the repo look bigger",
+        "Live data is always lower quality"
+      ],
+      "answer_index": 0,
+      "explanation": "The live path is a flag (--live); the tested path is fixtures. A portfolio repo whose CI fails when a weather API hiccups teaches the wrong lesson to visitors."
+    },
+    {
+      "id": "q4",
+      "question": "The example assessment scores 72.5% with idempotency at 4/4 and docs at 2/4. What is the correct next action?",
+      "options": [
+        "Work the weakest dimension — documentation — because the verdict 'polish' means the gap to shippable is specific and known",
+        "Add more features to raise the total",
+        "Re-score idempotency higher to reach 80%",
+        "Start a new capstone with better docs"
+      ],
+      "answer_index": 0,
+      "explanation": "Weighted rubrics point at the constraint. Gaming the score or adding features both avoid the actual gap the tool just named."
+    },
+    {
+      "id": "q5",
+      "question": "Why does the validator require the Mermaid diagram and 'Expected outputs' section in every capstone README?",
+      "options": [
+        "Architecture and verifiable outcomes are the two things a reviewer needs first — machine-checking them makes the standard real instead of aspirational",
+        "GitHub renders Mermaid faster than images",
+        "Diagrams are legally required for data projects",
+        "The validator cannot parse other sections"
+      ],
+      "answer_index": 0,
+      "explanation": "Contracts beat conventions (the audit-script lesson applied to projects). If it matters, a machine checks it; if no machine checks it, it erodes."
+    },
+    {
+      "id": "q6",
+      "question": "Which finished project signals MORE to a reviewer, according to this lesson?",
+      "options": [
+        "A complete bronze-silver-gold pipeline with quality gates and rerun tests, over an ambitious unfinished 'real-time ML lakehouse'",
+        "The one with more technologies in the README",
+        "The one with the most GitHub stars",
+        "Whichever used Kubernetes"
+      ],
+      "answer_index": 0,
+      "explanation": "Scope is a feature. Finished-and-trustworthy demonstrates judgment; ambitious-and-abandoned demonstrates its absence. Reviewers know which one they'd hire."
+    }
+  ]
+}

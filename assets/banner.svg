@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="Data Engineering from Scratch">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1021"/>
+      <stop offset="1" stop-color="#14213d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fca311"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" fill="url(#bg)"/>
+  <!-- medallion flow: bronze -> silver -> gold -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <rect x="60"  y="80" width="150" height="100" rx="10" fill="#3d2c1e" stroke="#cd7f32" stroke-width="2"/>
+    <text x="135" y="120" fill="#e8c39e" text-anchor="middle" font-weight="bold">BRONZE</text>
+    <text x="135" y="142" fill="#b08968" text-anchor="middle">raw · immutable</text>
+    <text x="135" y="160" fill="#b08968" text-anchor="middle">provenance</text>
+    <path d="M215 130 h40" stroke="#8d99ae" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="260" y="80" width="150" height="100" rx="10" fill="#232b38" stroke="#c0c0c0" stroke-width="2"/>
+    <text x="335" y="120" fill="#e5e5e5" text-anchor="middle" font-weight="bold">SILVER</text>
+    <text x="335" y="142" fill="#9aa5b1" text-anchor="middle">typed · deduped</text>
+    <text x="335" y="160" fill="#9aa5b1" text-anchor="middle">conformed</text>
+    <path d="M415 130 h40" stroke="#8d99ae" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="460" y="80" width="150" height="100" rx="10" fill="#332701" stroke="#fca311" stroke-width="2"/>
+    <text x="535" y="120" fill="#ffd166" text-anchor="middle" font-weight="bold">GOLD</text>
+    <text x="535" y="142" fill="#d4a373" text-anchor="middle">marts · metrics</text>
+    <text x="535" y="160" fill="#d4a373" text-anchor="middle">answers</text>
+  </g>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8d99ae"/>
+  </marker>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="660" y="118" fill="#ffffff" font-size="44" font-weight="800">Data Engineering</text>
+    <text x="660" y="164" fill="url(#gold)" font-size="44" font-weight="800">from Scratch</text>
+    <text x="660" y="200" fill="#8d99ae" font-size="16">20 phases · runnable lessons · tested pipelines · production habits</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#4a5568">
+    <text x="62" y="225">$ pytest ✓ · python scripts/run_sample_pipeline.py ✓ · quality: 12/13 (1 warn, planted) ✓</text>
+  </g>
+</svg>

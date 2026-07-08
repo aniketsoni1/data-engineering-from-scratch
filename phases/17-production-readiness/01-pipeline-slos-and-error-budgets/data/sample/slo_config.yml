@@ -1,0 +1,16 @@
+# SLOs per pipeline. Freshness = max age of last SUCCESSFUL run.
+# success_rate is measured over the runs in the window (this file's history).
+as_of: "2026-06-27T08:00:00Z"
+pipelines:
+  orders_daily:
+    freshness_hours: 30
+    min_success_rate: 0.85
+    max_duration_minutes: 15
+  weather_hourly:
+    freshness_hours: 26
+    min_success_rate: 0.90
+    max_duration_minutes: 5
+  stale_feed:
+    freshness_hours: 48
+    min_success_rate: 0.50
+    max_duration_minutes: 10

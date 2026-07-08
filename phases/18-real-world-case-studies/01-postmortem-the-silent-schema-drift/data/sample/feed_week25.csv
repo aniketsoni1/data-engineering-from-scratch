@@ -1,0 +1,7 @@
+order_id,customer_id,total_amount,currency_code,order_date,payment_method
+90007,c11,99.50,USD,2026-06-15,card
+90008,c15,180.00,usd,2026-06-15,paypal
+90009,c12,75.25,USD,2026-06-16,card
+90010,c13,410.00,USD,2026-06-16,invoice
+90011,c14,22.99,usd,2026-06-17,card
+90012,c11,130.00,USD,2026-06-17,card

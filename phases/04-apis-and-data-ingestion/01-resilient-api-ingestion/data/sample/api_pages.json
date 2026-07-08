@@ -1,0 +1,17 @@
+{
+  "pages": [
+    [
+      {"station_id": "S001", "name": "Riverside North", "docks": 24, "lat": 51.5074, "lon": -0.1278},
+      {"station_id": "S002", "name": "Market Square", "docks": 16, "lat": 51.5155, "lon": -0.0922},
+      {"station_id": "S003", "name": "University Gate", "docks": 32, "lat": 51.5246, "lon": -0.1340}
+    ],
+    [
+      {"station_id": "S004", "name": "Harbor Steps", "docks": 20, "lat": 51.5033, "lon": -0.0195},
+      {"station_id": "S005", "name": "Old Mill Lane", "docks": 12, "lat": 51.4613, "lon": -0.1156},
+      {"station_id": "S006", "name": "Cathedral Close", "docks": 28, "lat": 51.5138, "lon": -0.0984}
+    ],
+    [
+      {"station_id": "S007", "name": "Botanic Garden", "docks": 18, "lat": 51.4787, "lon": -0.2956}
+    ]
+  ]
+}

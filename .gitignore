@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+
+# Testing / tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets — never commit credentials
+.env
+*.pem
+*.key
+
+# Generated pipeline data (bronze/silver/gold are rebuilt by the pipeline).
+# .gitkeep files keep the directory skeleton in git.
+pipelines/*/data/bronze/**
+pipelines/*/data/silver/**
+pipelines/*/data/gold/**
+!pipelines/*/data/**/.gitkeep
+
+# Generated reports (committed samples live in reports/, fresh runs overwrite locally)
+*.duckdb
+*.duckdb.wal
+
+# Lesson scratch output (lessons write runtime artifacts to code/_workdir/)
+phases/**/code/_workdir/

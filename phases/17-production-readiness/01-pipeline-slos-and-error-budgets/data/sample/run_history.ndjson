@@ -1,0 +1,12 @@
+{"pipeline": "orders_daily", "run_date": "2026-06-20", "status": "success", "started": "2026-06-20T04:00:12Z", "finished": "2026-06-20T04:07:44Z", "rows": 51230}
+{"pipeline": "orders_daily", "run_date": "2026-06-21", "status": "success", "started": "2026-06-21T04:00:09Z", "finished": "2026-06-21T04:08:02Z", "rows": 49873}
+{"pipeline": "orders_daily", "run_date": "2026-06-22", "status": "failed", "started": "2026-06-22T04:00:11Z", "finished": "2026-06-22T04:01:35Z", "rows": 0}
+{"pipeline": "orders_daily", "run_date": "2026-06-22", "status": "success", "started": "2026-06-22T06:12:00Z", "finished": "2026-06-22T06:20:19Z", "rows": 50411}
+{"pipeline": "orders_daily", "run_date": "2026-06-23", "status": "success", "started": "2026-06-23T04:00:15Z", "finished": "2026-06-23T04:07:58Z", "rows": 52017}
+{"pipeline": "orders_daily", "run_date": "2026-06-24", "status": "success", "started": "2026-06-24T04:00:10Z", "finished": "2026-06-24T04:21:33Z", "rows": 50990}
+{"pipeline": "orders_daily", "run_date": "2026-06-25", "status": "success", "started": "2026-06-25T04:00:14Z", "finished": "2026-06-25T04:08:21Z", "rows": 51742}
+{"pipeline": "orders_daily", "run_date": "2026-06-26", "status": "success", "started": "2026-06-26T04:00:08Z", "finished": "2026-06-26T04:07:36Z", "rows": 50655}
+{"pipeline": "weather_hourly", "run_date": "2026-06-25", "status": "success", "started": "2026-06-25T23:00:05Z", "finished": "2026-06-25T23:02:11Z", "rows": 8760}
+{"pipeline": "weather_hourly", "run_date": "2026-06-26", "status": "failed", "started": "2026-06-26T23:00:04Z", "finished": "2026-06-26T23:00:31Z", "rows": 0}
+{"pipeline": "weather_hourly", "run_date": "2026-06-26", "status": "failed", "started": "2026-06-26T23:30:02Z", "finished": "2026-06-26T23:30:29Z", "rows": 0}
+{"pipeline": "stale_feed", "run_date": "2026-06-18", "status": "success", "started": "2026-06-18T02:00:00Z", "finished": "2026-06-18T02:03:10Z", "rows": 1200}

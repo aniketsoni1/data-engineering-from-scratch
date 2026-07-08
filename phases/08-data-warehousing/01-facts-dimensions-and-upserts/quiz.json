@@ -1,0 +1,77 @@
+{
+  "lesson": "08-data-warehousing/01-facts-dimensions-and-upserts",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Ada upgrades from gold to platinum. What does a correct SCD1 upsert change?",
+      "options": [
+        "Her attribute columns only — the surrogate key stays, so all her fact history remains attached",
+        "Her surrogate key, to mark the change",
+        "Nothing until end of month",
+        "It inserts a second Ada row with the new tier"
+      ],
+      "answer_index": 0,
+      "explanation": "SCD1 = overwrite in place, keep the key. A second row would be SCD2 (deliberate history); a changed key would orphan every past fact."
+    },
+    {
+      "id": "q2",
+      "question": "An order references SKU-404, unknown to dim_product. Why attach it to the -1 UNKNOWN member instead of dropping it?",
+      "options": [
+        "Dropping loses real revenue silently; UNKNOWN keeps totals correct while flagging the reference-data gap for repair",
+        "Because INNER JOINs are slower than LEFT JOINs",
+        "The -1 row compresses the fact table",
+        "SQL requires every LEFT JOIN to have a fallback"
+      ],
+      "answer_index": 0,
+      "explanation": "The measure is real even when the label is missing. UNKNOWN-member accounting keeps finance right, makes the gap monitorable, and heals cheaply once the dimension arrives."
+    },
+    {
+      "id": "q3",
+      "question": "How does delete-then-insert by batch date make fact loads rerun-safe?",
+      "options": [
+        "The rerun first removes exactly its own slice, so inserting again replaces rather than duplicates",
+        "DELETE makes the table smaller and faster",
+        "It locks the table against readers",
+        "It converts the load into an append"
+      ],
+      "answer_index": 0,
+      "explanation": "The batch key defines ownership: each run owns one slice and replaces it wholly. Same idea as partition overwrite in lesson 05-01."
+    },
+    {
+      "id": "q4",
+      "question": "Why mint surrogate keys with a sequence instead of MAX(key)+1?",
+      "options": [
+        "Two concurrent loaders computing MAX()+1 can mint the same key; a sequence serializes minting in one place",
+        "Sequences produce smaller integers",
+        "MAX() is not available in DuckDB",
+        "Sequences automatically deduplicate rows"
+      ],
+      "answer_index": 0,
+      "explanation": "MAX()+1 is a read-then-write race. Sequences (or an equivalent single-writer discipline) make key generation atomic."
+    },
+    {
+      "id": "q5",
+      "question": "Which single check catches the widest range of fact-loading bugs?",
+      "options": [
+        "Money parity: SUM of staged amounts equals SUM of loaded amounts for the batch, to the cent",
+        "Checking the loader's exit code",
+        "Counting columns in the fact table",
+        "Verifying the CSV file size"
+      ],
+      "answer_index": 0,
+      "explanation": "Dropped rows, doubled rows, bad joins, wrong filters — nearly every load bug moves the money total. Parity-to-the-cent is the cheapest broad-spectrum test."
+    },
+    {
+      "id": "q6",
+      "question": "Why store the amount column as DECIMAL(12,2) rather than DOUBLE?",
+      "options": [
+        "Binary floats cannot represent most cent values exactly, so sums drift by pennies that audits will find",
+        "DECIMAL uses less storage",
+        "DOUBLE cannot be summed in SQL",
+        "DECIMAL enables faster joins"
+      ],
+      "answer_index": 0,
+      "explanation": "0.10 has no exact binary representation. Money is fixed-point by nature; store it that way and parity checks stay exact."
+    }
+  ]
+}

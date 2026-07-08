@@ -1,0 +1,77 @@
+{
+  "lesson": "09-dbt-style-transformations/01-mini-dbt-model-runner",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What two jobs does {{ ref('stg_orders') }} perform at once?",
+      "options": [
+        "It declares the dependency edge for the DAG and resolves to the physical table name at run time",
+        "It caches the query and encrypts the table",
+        "It validates the SQL syntax and formats it",
+        "It creates the referenced table if missing"
+      ],
+      "answer_index": 0,
+      "explanation": "One syntax, two systems: dependency extraction at compile time (regex here, parser in dbt) and name resolution at execution time."
+    },
+    {
+      "id": "q2",
+      "question": "Why must a cycle in the model DAG fail at compile time with a named error?",
+      "options": [
+        "A cycle means no valid run order exists — discovering that via a hung or wrong nightly run is far more expensive than a build error",
+        "Cycles slow down the SQL parser",
+        "Databases reject tables with circular names",
+        "Cycles are fine if models are views"
+      ],
+      "answer_index": 0,
+      "explanation": "Kahn's algorithm surfaces the cycle as 'no node is ready'. Failing loudly with the model names turns an operational mystery into a code review comment."
+    },
+    {
+      "id": "q3",
+      "question": "How does a declarative test like {type: unique, column: order_id} decide pass or fail?",
+      "options": [
+        "It compiles to SQL that returns violating rows; zero rows returned means pass",
+        "It compares the column against a committed CSV",
+        "It checks the column's type in the information schema",
+        "It hashes the table and compares to last run"
+      ],
+      "answer_index": 0,
+      "explanation": "The universal shape of a data test: a query that SELECTs the exceptions. Empty result = the invariant holds."
+    },
+    {
+      "id": "q4",
+      "question": "Why does the test suite deliberately corrupt the seeds in one test?",
+      "options": [
+        "To prove the schema tests can actually catch violations — a test that has never failed is unverified",
+        "To measure how fast DuckDB handles bad data",
+        "To create realistic data volumes",
+        "Because pytest requires at least one failing input"
+      ],
+      "answer_index": 0,
+      "explanation": "Testing the tests: inject a duplicate id and an orphan FK, assert the unique and relationships tests fire. Alarm systems get fire drills."
+    },
+    {
+      "id": "q5",
+      "question": "Why should staging models never filter to 'completed' orders?",
+      "options": [
+        "Staging is a faithful typed copy; a status filter there becomes an invisible business decision inherited by every downstream mart",
+        "WHERE clauses are slow in staging layers",
+        "Completed is not a valid SQL keyword",
+        "Filters belong in the ingestion layer instead"
+      ],
+      "answer_index": 0,
+      "explanation": "Marts make business decisions visibly and per-question. A filter hidden in staging is how 'total orders' silently became 'total completed orders' company-wide."
+    },
+    {
+      "id": "q6",
+      "question": "The runner materializes with CREATE OR REPLACE TABLE. What property does this buy?",
+      "options": [
+        "Idempotent model runs — rerunning replaces the table instead of appending or erroring",
+        "Faster queries than views in all cases",
+        "Automatic incremental loading",
+        "Protection against dropped columns"
+      ],
+      "answer_index": 0,
+      "explanation": "Same rerun-safety principle as phase 05 and 08: replace semantics make retries safe. Incremental strategies add efficiency but need merge discipline."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "lesson": "15-security-governance-and-lineage/01-pii-scanning-and-sql-lineage",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Why does the card-number detector require BOTH the regex and a Luhn check?",
+      "options": [
+        "The regex only matches a shape; Luhn's checksum eliminates random 13-19 digit strings, protecting the scanner's precision",
+        "Luhn decrypts the card number for verification",
+        "Regexes cannot match digits reliably",
+        "Luhn is legally required for scanning"
+      ],
+      "answer_index": 0,
+      "explanation": "Order IDs and tracking numbers are 16 digits too. A scanner that flags them all gets muted — and a muted scanner protects nothing."
+    },
+    {
+      "id": "q2",
+      "question": "mart_plan_counts contains only plan and a count. Why does the lineage analysis still mark it tainted?",
+      "options": [
+        "It is DERIVED from PII-bearing data — provenance matters for audits even when current columns look clean",
+        "Counts are personal data under all regulations",
+        "The regex matched the word 'plan'",
+        "All tables in a database share taint"
+      ],
+      "answer_index": 0,
+      "explanation": "Derived tables can leak via joins, small-count re-identification, or future column additions. Auditors ask 'what was this built from?' — lineage answers with evidence."
+    },
+    {
+      "id": "q3",
+      "question": "Why are person_name findings capped at 'medium' confidence?",
+      "options": [
+        "Names have no reliable value pattern — the column name is the only signal, so a human must confirm",
+        "Names are not PII in most jurisdictions",
+        "The Luhn check fails on names",
+        "Medium findings are cheaper to store"
+      ],
+      "answer_index": 0,
+      "explanation": "An honest scanner grades its own evidence. 'full_name' probably holds names; 'product_name' provably doesn't — only the hint distinguishes them, and hints deserve review."
+    },
+    {
+      "id": "q4",
+      "question": "How is table-level lineage recovered without any metadata platform?",
+      "options": [
+        "Parsing CREATE TABLE ... AS statements for their FROM/JOIN sources — the SQL already encodes the DAG",
+        "By monitoring query logs for a month",
+        "By interviewing the analytics team",
+        "It cannot be done without a vendor tool"
+      ],
+      "answer_index": 0,
+      "explanation": "Transformation code is the one place dependency documentation is always true. Two regexes recover the graph; sqlglot upgrades it to column level."
+    },
+    {
+      "id": "q5",
+      "question": "A deletion request arrives. What does the taint closure give you that grep does not?",
+      "options": [
+        "The complete downstream blast radius — every table derived from the subject's data, including ones with renamed or aggregated columns",
+        "The subject's original signup form",
+        "Faster text search over the warehouse",
+        "Automatic deletion of the flagged rows"
+      ],
+      "answer_index": 0,
+      "explanation": "Grep finds columns that still LOOK like PII. Closure finds everything DERIVED from it — the set you must delete-or-justify, with the graph as evidence."
+    },
+    {
+      "id": "q6",
+      "question": "Why does medallion-style rebuildability (phase 06) turn out to be a compliance feature?",
+      "options": [
+        "Deletion becomes: delete at the sources, then rebuild downstream layers from clean data — provably removing derived copies",
+        "Bronze layers are exempt from regulations",
+        "Rebuilds anonymize data automatically",
+        "It reduces storage costs during audits"
+      ],
+      "answer_index": 0,
+      "explanation": "Hand-editing forty downstream tables is error-prone and unprovable. Rebuild-from-clean-sources is mechanical, and the rerun IS the proof."
+    }
+  ]
+}

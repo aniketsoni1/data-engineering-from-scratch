@@ -1,0 +1,21 @@
+{
+  "order": [
+    "cleanup",
+    "extract",
+    "transform",
+    "validate",
+    "load",
+    "report"
+  ],
+  "states": {
+    "cleanup": "success",
+    "extract": "success",
+    "transform": "success",
+    "validate": "success",
+    "load": "success",
+    "report": "success"
+  },
+  "report": {
+    "report": "total=110"
+  }
+}

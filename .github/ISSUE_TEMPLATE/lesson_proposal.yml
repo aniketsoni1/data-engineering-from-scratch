@@ -1,0 +1,42 @@
+name: Lesson proposal
+description: Propose a new lesson (check ROADMAP.md first).
+title: "[lesson]: "
+labels: [lesson-proposal]
+body:
+  - type: input
+    id: phase
+    attributes:
+      label: Target phase
+      placeholder: 10-data-quality-and-observability
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Proposed lesson slug
+      placeholder: 02-anomaly-detection-on-row-counts
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Real-world problem this lesson solves
+      description: Lessons start from problems, not tools. What breaks in production without this skill?
+    validations:
+      required: true
+  - type: textarea
+    id: artifact
+    attributes:
+      label: Reusable artifact the learner keeps
+      placeholder: A YAML rule template / SQL pattern / runbook checklist ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: contract
+    attributes:
+      label: Lesson contract
+      options:
+        - label: I read AGENTS.md and will follow the lesson contract (docs, code, 5+ tests, data, artifact, 6-question quiz).
+          required: true
+        - label: The lesson runs offline with no paid services or API keys.
+          required: true

@@ -1,0 +1,77 @@
+{
+  "lesson": "07-duckdb-and-analytical-sql/01-window-functions-that-matter",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What distinguishes a window function from GROUP BY aggregation?",
+      "options": [
+        "Window functions let each row see computed values over its neighbors while keeping every row; GROUP BY collapses rows",
+        "Window functions are faster in all cases",
+        "GROUP BY can only count rows",
+        "Window functions cannot use SUM or AVG"
+      ],
+      "answer_index": 0,
+      "explanation": "OVER computes per-row against a defined set of peers. That's why running totals and rankings keep full row detail while aggregating."
+    },
+    {
+      "id": "q2",
+      "question": "Why does the moving-average SQL spell out ROWS BETWEEN 2 PRECEDING AND CURRENT ROW?",
+      "options": [
+        "The default frame is RANGE-based and merges tied ORDER BY values — explicit ROWS frames make the window exactly 3 rows",
+        "SQL requires a frame for every window function",
+        "ROWS frames compress better",
+        "It enables parallel execution"
+      ],
+      "answer_index": 0,
+      "explanation": "Frame defaults are the classic silent bug: RANGE includes all peers of the current sort key. Explicit frames say exactly what you mean."
+    },
+    {
+      "id": "q3",
+      "question": "In sessionization, what does the cumulative SUM of the is_new_session flag produce?",
+      "options": [
+        "A session number that increments exactly when a gap exceeds the threshold — numbering the islands",
+        "The total number of rides per rider",
+        "The average gap between events",
+        "A random unique identifier per row"
+      ],
+      "answer_index": 0,
+      "explanation": "Each 1-flag marks an island's first event; summing flags up to each row assigns every event its island's ordinal. Two stacked windows, no joins."
+    },
+    {
+      "id": "q4",
+      "question": "For 'top 2 rides per rider', when would RANK give a different result than ROW_NUMBER?",
+      "options": [
+        "When durations tie: RANK can return more than 2 rows, ROW_NUMBER always exactly 2",
+        "When riders have fewer than 2 rides",
+        "RANK and ROW_NUMBER are always identical",
+        "When the table is unsorted"
+      ],
+      "answer_index": 0,
+      "explanation": "RANK gives equal rows equal rank (1,1,3…), so ties expand the result. Choose deliberately: quota (ROW_NUMBER) vs podium (RANK/DENSE_RANK)."
+    },
+    {
+      "id": "q5",
+      "question": "Why must every ORDER BY inside OVER end with a tiebreaker column?",
+      "options": [
+        "Without one, tied rows have engine-dependent order, making results (and tests) nondeterministic",
+        "SQL syntax requires at least two sort columns",
+        "Tiebreakers make the query use an index",
+        "It prevents NULLs from sorting first"
+      ],
+      "answer_index": 0,
+      "explanation": "Un-tiebroken windows can return different 'row number 1' on different runs or engines — the deduped row silently changes. Determinism is a review item."
+    },
+    {
+      "id": "q6",
+      "question": "The dedup keeps ORDER BY started_at (first wins). Lesson 06's silver kept fetched_at DESC (latest wins). What decides between them?",
+      "options": [
+        "The business meaning of duplicates: retransmissions favor first-wins; corrections favor latest-wins — document the choice",
+        "Whichever runs faster on the engine",
+        "First-wins is always correct",
+        "The column that compresses better"
+      ],
+      "answer_index": 0,
+      "explanation": "The ORDER BY inside a dedup window is a business rule wearing SQL clothes. If corrections arrive later, latest-wins; if later copies are echoes, first-wins."
+    }
+  ]
+}

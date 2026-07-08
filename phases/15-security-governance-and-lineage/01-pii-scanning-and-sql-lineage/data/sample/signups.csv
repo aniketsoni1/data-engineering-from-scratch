@@ -1,0 +1,5 @@
+user_id,full_name,email,phone,signup_ip,card_number,plan,notes
+1,Ada Lovelace,ada@example.com,+44 20 7946 0958,203.0.113.7,4532015112830366,pro,likes keyboards
+2,Grace Hopper,grace.h@navy.example.mil,+1 202-555-0143,198.51.100.23,5425233430109903,enterprise,COBOL forever
+3,Hedy Lamarr,hedy@films.example.at,+43 1 51444 0,192.0.2.99,374245455400126,basic,
+4,Mary Jackson,mjackson@nasa.example.gov,+1 757-555-0199,203.0.113.44,6011000990139424,pro,wind tunnels
